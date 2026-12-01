@@ -980,6 +980,21 @@
   }
 
   // 체크 메모: 줄 앞 ☐ / ☑ 를 체크박스로 보이고, 누르면 잠시 모았다가 저장 (앱과 같은 글 형식)
+  // 이어진 체크 항목 묶음마다 체크한 줄(☑)을 아래로 모은다 (서로의 순서는 그대로) — 앱 Checklist.sunk 와 같게
+  // 앱 설정 "체크한 항목을 아래로 보내기"가 꺼져 있으면(items.json 의 sinkDone === false) 그대로 둔다. 값이 없는 예전 앱은 켜짐으로.
+  function sinkDone(text) {
+    if (data && data.sinkDone === false) return text;
+    var rows = text.split('\n'), out = [], i = 0;
+    function isChk(l) { return l.slice(0, 2) === '☐ ' || l.slice(0, 2) === '☑ '; }
+    while (i < rows.length) {
+      if (!isChk(rows[i])) { out.push(rows[i++]); continue; }
+      var j = i; while (j < rows.length && isChk(rows[j])) j++;
+      var block = rows.slice(i, j);
+      out = out.concat(block.filter(function (l) { return l[0] === '☐'; }), block.filter(function (l) { return l[0] === '☑'; }));
+      i = j;
+    }
+    return out.join('\n');
+  }
   var checkTimer = null, checkFlush = null;
   function checkText(it, box, text) {
     var lines = text.split('\n'), q = $('q').value.trim();
@@ -993,8 +1008,10 @@
         var s = document.createElement('span'); markText(s, ln.slice(2), q);
         b.onchange = function () {
           lines[i] = (b.checked ? '☑ ' : '☐ ') + lines[i].slice(2);
-          row.classList.toggle('on', b.checked);
-          queueCheck(it, lines.join('\n'));
+          // 체크한 줄을 아래로 보낸 순서로 다시 그린다
+          var sorted = sinkDone(lines.join('\n'));
+          box.innerHTML = ''; checkText(it, box, sorted);
+          queueCheck(it, sorted);
         };
         lab.appendChild(b); lab.appendChild(s); row.appendChild(lab);
       } else {
@@ -1199,7 +1216,7 @@
       if (text && !text.value.trim()) { text.focus(); return; }
       var list = tags.value();
       var entry = { id: it ? it.id : newID(), op: it ? 'update' : 'add', title: title.value.trim(), tags: list, updatedAt: now() };
-      if (text) entry.text = text.value;
+      if (text) entry.text = sinkDone(text.value);
       if (group.value !== current || !it) entry.group = group.value;
       if (!it) entry.note = tab === 'note';
       err.textContent = '';
