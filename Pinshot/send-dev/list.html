@@ -424,7 +424,7 @@
   $('logout').addEventListener('click', function () {
     if (!confirm(t('logoutConfirm'))) return;
     relock(); forget(); edits = []; editsID = null; syncID = null; itemsID = null; appID = null; sentAt = {}; noList = false;
-    if (token && window.google) google.accounts.oauth2.revoke(token, function () {});
+    // 구글 권한 회수(revoke)는 하지 않는다: 앱과 같은 구글 프로젝트라 앱의 드라이브 연결까지 풀릴 수 있다. 토큰은 이 브라우저에서만 지운다.
     dropToken(); data = null;
     Object.keys(thumbURLs).forEach(function (k) { URL.revokeObjectURL(thumbURLs[k]); });
     thumbURLs = {};
