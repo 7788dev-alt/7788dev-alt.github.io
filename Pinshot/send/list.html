@@ -243,6 +243,12 @@
   var UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
   var LANG_STORE = 'pinshotLang';
   var TOKEN_STORE = 'pinshotDriveToken';
+  // 로그인 화면으로 돌아간다 (로그아웃 · 로그인이 만료됐을 때). 열려 있던 상세 창 · 오른쪽 패널도 닫는다.
+  // 수정 중이던 글이 있으면 잃지 않게 창은 그대로 둔다.
+  function showSignin() {
+    if ($('dlg').open && !dirty) $('dlg').close();
+    $('app').hidden = true; $('signin').hidden = false;
+  }
   function dropToken() { token = null; try { sessionStorage.removeItem(TOKEN_STORE); } catch (e) {} }
 
   var I18N = {
@@ -399,7 +405,7 @@
     dropToken(); data = null;
     Object.keys(thumbURLs).forEach(function (k) { URL.revokeObjectURL(thumbURLs[k]); });
     thumbURLs = {};
-    $('app').hidden = true; $('signin').hidden = false;
+    dirty = false; showSignin();
   });
   $('reload').addEventListener('click', function () {
     var b = $('reload'); if (b.disabled) return;
@@ -410,7 +416,7 @@
 
   function api(url) {
     return fetch(url, { headers: { Authorization: 'Bearer ' + token } }).then(function (r) {
-      if (r.status === 401) { dropToken(); $('app').hidden = true; $('signin').hidden = false; throw new Error('401'); }
+      if (r.status === 401) { dropToken(); showSignin(); throw new Error('401'); }
       if (!r.ok) throw new Error(String(r.status));
       return r;
     });
@@ -518,7 +524,7 @@
         body: '--' + b + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + meta + '\r\n--' + b + '\r\nContent-Type: application/json\r\n\r\n' + body + '\r\n--' + b + '--' });
     }
     return req.then(function (r) {
-      if (r.status === 401) { dropToken(); $('app').hidden = true; $('signin').hidden = false; throw new Error('401'); }
+      if (r.status === 401) { dropToken(); showSignin(); throw new Error('401'); }
       if (!r.ok) throw new Error(String(r.status));
       return r.json();
     }).then(function (j) { editsID = j.id || editsID; remember(); });
@@ -875,7 +881,7 @@
       req = fetch(UPLOAD + '?uploadType=multipart&fields=id', { method: 'POST', headers: head, body: body });
     }
     return req.then(function (r) {
-      if (r.status === 401) { dropToken(); $('app').hidden = true; $('signin').hidden = false; throw new Error('401'); }
+      if (r.status === 401) { dropToken(); showSignin(); throw new Error('401'); }
       if (!r.ok) throw new Error(String(r.status));
       return r.json();
     }).then(function (j) { if (existing) delete drawURLs[existing]; return j.id || existing; });
