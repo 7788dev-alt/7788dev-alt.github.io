@@ -373,7 +373,7 @@
       .catch(function (e) { unpend(); render(); if (e.message !== '401') alert(t('saveFailed', { e: e.message })); });
   }
   // 웹에서 고친 것 (edits-web.json). 아이폰 앱이 열릴 때 반영하고 비운다.
-  var syncID = null, editsID = null, edits = [];
+  var syncID = null, editsID = null, edits = [], itemsID = null, appID = null, sentAt = {};   // sentAt: 이 PC가 드라이브에 올린 고치기의 시각 (항목별) · itemsID · appID: 목록 · 앱 정보 파일 위치 (찾기를 건너뛰려고 기억)
   var VIEW_STORE = 'pinshotListView', views = { memo: 'list', note: 'card' };
   try { Object.assign(views, JSON.parse(localStorage.getItem(VIEW_STORE) || '{}')); } catch (e) {}
   function isRows() { return views[tab] === 'list'; }
@@ -402,7 +402,7 @@
   });
   $('logout').addEventListener('click', function () {
     if (!confirm(t('logoutConfirm'))) return;
-    relock(); forget(); edits = []; editsID = null; syncID = null;
+    relock(); forget(); edits = []; editsID = null; syncID = null; itemsID = null; appID = null; sentAt = {};
     if (token && window.google) google.accounts.oauth2.revoke(token, function () {});
     dropToken(); data = null;
     Object.keys(thumbURLs).forEach(function (k) { URL.revokeObjectURL(thumbURLs[k]); });
@@ -433,7 +433,7 @@
   // 주고받기 탭에 갔다 와도 바로 보이게, 받은 목록을 이 브라우저 탭에만 기억한다 (탭을 닫으면 지워짐)
   var LIST_STORE = 'pinshotListCache';
   function remember() {
-    try { sessionStorage.setItem(LIST_STORE, JSON.stringify({ data: data, edits: edits, syncID: syncID, editsID: editsID })); } catch (e) {}
+    try { sessionStorage.setItem(LIST_STORE, JSON.stringify({ data: data, edits: edits, syncID: syncID, editsID: editsID, itemsID: itemsID, appID: appID, sentAt: sentAt })); } catch (e) {}
   }
   function forget() { try { sessionStorage.removeItem(LIST_STORE); } catch (e) {} }
 
@@ -452,28 +452,41 @@
     if (!data) { try { cached = JSON.parse(sessionStorage.getItem(LIST_STORE) || 'null'); } catch (e) {} }
     if (cached && cached.data) {
       // 기억해 둔 목록을 먼저 그리고, 최신 목록은 뒤에서 확인한다
-      data = cached.data; edits = cached.edits || []; syncID = cached.syncID; editsID = cached.editsID;
+      data = cached.data; edits = cached.edits || []; syncID = cached.syncID; editsID = cached.editsID; itemsID = cached.itemsID || null; appID = cached.appID || null; sentAt = cached.sentAt || {};
       render();
     } else if (!data) {
       $('grid').innerHTML = ''; $('empty').hidden = false; $('empty').textContent = t('loading');
     }
     var before = data ? data.updatedAt : null;
-    return find('Pinshot', null, true)
-      .then(function (root) { return root ? find('sync', root, true) : null; })
-      .then(function (sync) { syncID = sync; return sync ? loadEdits().then(function () { return find('items.json', sync, false); }) : null; })
-      .then(function (id) {
-        if (!id) { forget(); data = null; $('grid').innerHTML = ''; $('empty').textContent = t('noSync'); $('tags').innerHTML = ''; $('count').textContent = ''; $('synced').textContent = ''; return; }
-        // 앱 정보(app.json: 앱 버전 · 체크한 항목 아래로 설정)도 함께 받는다. 없으면 예전 앱이라 새 기능을 쓰지 않는다.
-        var info = find('app.json', syncID, false)
-          .then(function (aid) { return aid ? api(API + '/' + aid + '?alt=media').then(function (r) { return r.json(); }) : null; })
-          .catch(function (e) { if (e.message === '401') throw e; return null; });
-        return Promise.all([api(API + '/' + id + '?alt=media').then(function (r) { return r.json(); }), info]).then(function (got) {
-          var j = got[0]; j.app = got[1];
-          data = j; render(); remember();
-          return before !== j.updatedAt;
+    function json(id) { return api(API + '/' + id + '?alt=media').then(function (r) { return r.json(); }); }
+    // 앱 정보(app.json: 앱 버전 · 체크한 항목 아래로 설정). 없으면 예전 앱이라 새 기능을 쓰지 않는다.
+    function appInfo() {
+      var got = appID ? json(appID).catch(function (e) { if (e.message === '401') throw e; appID = null; return appInfo(); })
+        : find('app.json', syncID, false).then(function (aid) { appID = aid; return aid ? json(aid) : null; });
+      return got.catch(function (e) { if (e.message === '401') throw e; return null; });
+    }
+    // 목록 · PC 변경 · 앱 정보를 한꺼번에 받는다
+    function fetchAll(id) {
+      return Promise.all([json(id), appInfo(), loadEdits()]).then(function (got) {
+        var j = got[0]; j.app = got[1];
+        itemsID = id; data = j; render(); remember();
+        return before !== j.updatedAt;
+      });
+    }
+    function lookup() {
+      return find('Pinshot', null, true)
+        .then(function (root) { return root ? find('sync', root, true) : null; })
+        .then(function (sync) { syncID = sync; return sync ? find('items.json', sync, false) : null; })
+        .then(function (id) {
+          if (!id) { itemsID = null; forget(); data = null; $('grid').innerHTML = ''; $('empty').textContent = t('noSync'); $('tags').innerHTML = ''; $('count').textContent = ''; $('synced').textContent = ''; return; }
+          return fetchAll(id);
         });
-      })
-      .catch(function (e) { if (e.message !== '401') { $('empty').hidden = true; showError(t('failed', { e: e.message })); } throw e; });
+    }
+    // 파일 위치를 알면 폴더 · 파일 찾기(요청 3번)를 건너뛰고 바로 받는다. 파일이 없어졌으면 처음부터 다시 찾는다.
+    var work = syncID && itemsID
+      ? fetchAll(itemsID).catch(function (e) { if (e.message === '401') throw e; itemsID = null; return lookup(); })
+      : lookup();
+    return work.catch(function (e) { if (e.message !== '401') { $('empty').hidden = true; showError(t('failed', { e: e.message })); } throw e; });
   }
 
   function loadEdits() {
@@ -499,7 +512,24 @@
     return run;
   }
   function addEditNow(entry) {
-    return loadEdits().then(function () { putEdit(entry); return saveEdits(); });
+    return loadEdits().then(function () { putEdit(entry); return saveEdits(); }).then(function () {
+      // 올린 고치기의 시각을 적어 둔다 (없던 일이 됐으면 지운다) → 아이폰이 이미 가져갔는지 가릴 때 쓴다
+      var kept = edits.filter(function (e) { return e.id === entry.id && e.op !== 'draw'; })[0];
+      if (entry.op !== 'draw') { if (kept) sentAt[entry.id] = kept.updatedAt; else delete sentAt[entry.id]; remember(); }
+    });
+  }
+  // 아이폰에 있는 것과 내용이 전부 같은 고치기인지 (예: 체크했다가 되돌림, 고친 것 없이 저장)
+  function sameAsApp(entry, hadPrev) {
+    if (entry.op !== 'update') return false;
+    var it = ((data && data.items) || []).filter(function (x) { return x.id === entry.id; })[0];
+    if (!it || it.locked) return false;
+    if (entry.title && entry.title !== it.title) return false;
+    if (entry.tags && entry.tags.join('\n') !== (it.tags || []).join('\n')) return false;
+    if (entry.group !== undefined && (entry.group || '') !== (it.group || '')) return false;
+    if (entry.text !== undefined && it.kind === 'memo' && entry.text !== it.text) return false;
+    // 앞서 올린 고치기가 드라이브에서 사라졌는데 목록은 그 전 것이면, 아이폰이 이미 가져간 것이라 여기 목록이 옛것이다 → 같다고 보지 않는다
+    if (!hadPrev && sentAt[entry.id] && !((it.updatedAt || '') > sentAt[entry.id])) return false;
+    return true;
   }
   // 변경 하나를 edits 에 넣는다 (저장은 하지 않음)
   function putEdit(entry) {
@@ -514,6 +544,8 @@
       if (entry.op === 'delete') entry = null; else entry.op = 'add';
       if (entry) { entry.note = prev.note; if (entry.group === undefined) entry.group = prev.group; }
     }
+    // 아이폰에 있는 것과 같아졌으면 보낼 것이 없다: 앞의 고치기만 빼고 끝낸다 ("반영 대기"도 사라진다)
+    if (entry && sameAsApp(entry, !!prev)) entry = null;
     if (entry) edits.push(entry);
   }
   function saveEdits() {
