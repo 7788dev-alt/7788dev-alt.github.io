@@ -330,6 +330,7 @@
   });
 
   var $ = function (id) { return document.getElementById(id); };
+  var tokenExp = 0;   // 로그인이 끝나는 시각 (지나면 저절로 확인하던 것을 멈춘다)
   var token = null, client = null, data = null, tab = 'memo', picked = [];   // 고른 태그 (여러 개면 모두 붙은 항목만, 앱과 같게)
   // 그룹 줄: 탭마다 따로 (null = 전체, '\u0001fav' = 즐겨찾기)
   var CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
@@ -389,7 +390,8 @@
         if (r.error) { showError(t('failed', { e: r.error })); return; }
         token = r.access_token;
         // 같은 탭에서 주고받기 ↔ 내 목록을 오가도 다시 로그인하지 않도록 (탭을 닫으면 지워진다)
-        try { sessionStorage.setItem(TOKEN_STORE, JSON.stringify({ t: token, exp: Date.now() + ((r.expires_in || 3600) - 60) * 1000 })); } catch (e) {}
+        tokenExp = Date.now() + ((r.expires_in || 3600) - 60) * 1000;
+        try { sessionStorage.setItem(TOKEN_STORE, JSON.stringify({ t: token, exp: tokenExp })); } catch (e) {}
         load().catch(function () {});
       }
     });
@@ -416,8 +418,27 @@
       .then(function () { b.disabled = false; b.textContent = t('reload'); });
   });
 
+  // 드라이브가 한도 초과(429, 또는 403 의 rateLimitExceeded)로 거절하면 조금씩 더 기다렸다가 다시 보낸다 (구글 권장, 3번까지).
+  // 읽기는 서버가 잠깐 안 될 때(5xx)도 다시 보낸다. 쓰기는 두 번 들어갈 수 있어 5xx 에는 다시 보내지 않는다.
+  function send(url, opts, reading) {
+    var tries = 0;
+    function go() {
+      return fetch(url, opts).then(function (r) {
+        if (tries >= 3) return r;
+        var again = r.status === 429 || (reading && r.status >= 500) ? Promise.resolve(true)
+          : r.status !== 403 ? Promise.resolve(false)
+          : r.clone().json().then(function (j) { return /rateLimitExceeded/i.test(((((j || {}).error || {}).errors || [])[0] || {}).reason || ''); }, function () { return false; });
+        return again.then(function (yes) {
+          if (!yes) return r;
+          tries++;
+          return new Promise(function (ok) { setTimeout(ok, 500 * Math.pow(2, tries) + Math.random() * 400); }).then(go);
+        });
+      });
+    }
+    return go();
+  }
   function api(url) {
-    return fetch(url, { headers: { Authorization: 'Bearer ' + token } }).then(function (r) {
+    return send(url, { headers: { Authorization: 'Bearer ' + token } }, true).then(function (r) {
       if (r.status === 401) { dropToken(); showSignin(); throw new Error('401'); }
       if (!r.ok) throw new Error(String(r.status));
       return r;
@@ -467,8 +488,9 @@
     }
     // 목록 · PC 변경 · 앱 정보를 한꺼번에 받는다
     function fetchAll(id) {
-      return Promise.all([json(id), appInfo(), loadEdits()]).then(function (got) {
-        var j = got[0]; j.app = got[1];
+      // 목록 파일의 고친 시각도 함께 적어 둔다 (30초마다 이 시각만 다시 물어 바뀌었는지 본다)
+      return Promise.all([json(id), appInfo(), loadEdits(), listTime(id).catch(function (e) { if (e.message === '401') throw e; return null; })]).then(function (got) {
+        var j = got[0]; j.app = got[1]; listMTime = got[3];
         itemsID = id; data = j; render(); remember(); refreshDetail();
         return before !== j.updatedAt;
       });
@@ -486,8 +508,22 @@
     var work = syncID && itemsID
       ? fetchAll(itemsID).catch(function (e) { if (e.message === '401') throw e; itemsID = null; return lookup(); })
       : lookup();
-    return work.catch(function (e) { if (e.message !== '401') { $('empty').hidden = true; showError(t('failed', { e: e.message })); } throw e; });
+    loading = true;
+    return work.then(function (v) { loading = false; return v; },
+      function (e) { loading = false; if (e.message !== '401') { $('empty').hidden = true; showError(t('failed', { e: e.message })); } throw e; });
   }
+
+  // 30초마다: 목록 파일의 고친 시각만 가볍게 묻고(요청 1번), 바뀌었을 때만 목록을 다시 받는다.
+  // 탭이 가려져 있거나, 로그인이 끝났거나, 수정 · 그리기 · 체크 저장 중이거나, 가운데 창이 열려 있으면 건너뛴다.
+  // 로그인이 끝난 뒤에는 묻지 않으므로, 가만히 둔 화면이 로그인 화면으로 넘어가지 않는다.
+  var listMTime = null, loading = false;
+  function listTime(id) { return api(API + '/' + id + '?fields=modifiedTime').then(function (r) { return r.json(); }).then(function (j) { return j.modifiedTime || null; }); }
+  setInterval(function () {
+    if (document.hidden || !token || Date.now() > tokenExp || $('app').hidden || !itemsID || !listMTime || loading) return;
+    if (($('dlg').open && !sideOpen()) || checkFlush || $('dbody').querySelector('#edform, .stage')) return;
+    var id = itemsID;
+    listTime(id).then(function (m) { if (m && m !== listMTime && id === itemsID && !loading) return load(); }).catch(function () {});
+  }, 30000);
 
   function loadEdits() {
     // 파일 위치를 알면 찾기를 건너뛴다 (없어졌으면 다시 찾는다)
@@ -554,12 +590,12 @@
     var req;
     if (editsID) {
       head['Content-Type'] = 'application/json';
-      req = fetch(UPLOAD + '/' + editsID + '?uploadType=media&fields=id', { method: 'PATCH', headers: head, body: body });
+      req = send(UPLOAD + '/' + editsID + '?uploadType=media&fields=id', { method: 'PATCH', headers: head, body: body });
     } else {
       var b = 'pinshot' + Date.now();
       head['Content-Type'] = 'multipart/related; boundary=' + b;
       var meta = JSON.stringify({ name: 'edits-web.json', parents: [syncID], mimeType: 'application/json' });
-      req = fetch(UPLOAD + '?uploadType=multipart&fields=id', { method: 'POST', headers: head,
+      req = send(UPLOAD + '?uploadType=multipart&fields=id', { method: 'POST', headers: head,
         body: '--' + b + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + meta + '\r\n--' + b + '\r\nContent-Type: application/json\r\n\r\n' + body + '\r\n--' + b + '--' });
     }
     return req.then(function (r) {
@@ -929,13 +965,13 @@
     var req;
     if (existing) {
       head['Content-Type'] = 'image/png';
-      req = fetch(UPLOAD + '/' + existing + '?uploadType=media&fields=id', { method: 'PATCH', headers: head, body: blob });
+      req = send(UPLOAD + '/' + existing + '?uploadType=media&fields=id', { method: 'PATCH', headers: head, body: blob });
     } else {
       var b = 'pinshot' + Date.now();
       head['Content-Type'] = 'multipart/related; boundary=' + b;
       var meta = JSON.stringify({ name: 'draw-' + itemID + '.png', parents: [syncID], mimeType: 'image/png' });
       var body = new Blob(['--' + b + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + meta + '\r\n--' + b + '\r\nContent-Type: image/png\r\n\r\n', blob, '\r\n--' + b + '--']);
-      req = fetch(UPLOAD + '?uploadType=multipart&fields=id', { method: 'POST', headers: head, body: body });
+      req = send(UPLOAD + '?uploadType=multipart&fields=id', { method: 'POST', headers: head, body: body });
     }
     return req.then(function (r) {
       if (r.status === 401) { dropToken(); showSignin(); throw new Error('401'); }
@@ -1460,7 +1496,7 @@
   applyLang();
   try {
     var saved = JSON.parse(sessionStorage.getItem(TOKEN_STORE) || 'null');
-    if (saved && saved.t && saved.exp > Date.now()) { token = saved.t; load().catch(function () {}); }
+    if (saved && saved.t && saved.exp > Date.now()) { token = saved.t; tokenExp = saved.exp; load().catch(function () {}); }
   } catch (e) {}
 })();
 </script>
