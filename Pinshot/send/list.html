@@ -469,7 +469,7 @@
     function fetchAll(id) {
       return Promise.all([json(id), appInfo(), loadEdits()]).then(function (got) {
         var j = got[0]; j.app = got[1];
-        itemsID = id; data = j; render(); remember();
+        itemsID = id; data = j; render(); remember(); refreshDetail();
         return before !== j.updatedAt;
       });
     }
@@ -1018,6 +1018,16 @@
     };
   }
 
+  // 목록을 새로 받았을 때: 열려 있는 상세 창(오른쪽 패널)의 항목이 아이폰에서 바뀌었으면 다시 그린다. 지워졌으면 닫는다.
+  // 수정 · 그리기 · 크게 보기 중이거나 방금 한 체크를 저장하는 중이면 건드리지 않는다.
+  function refreshDetail() {
+    if (!$('dlg').open || !shown || big || checkFlush || $('dbody').querySelector('#edform, .stage')) return;
+    var fresh = merged().filter(function (x) { return x.id === shown.id; })[0];
+    if (!fresh) { $('dlg').close(); return; }
+    if (JSON.stringify(fresh) === JSON.stringify(shown)) return;
+    var top = $('dbody').scrollTop;
+    openDetail(fresh); $('dbody').scrollTop = top;
+  }
   function openDetail(it) {
     shown = it;
     detailTitle(it);
