@@ -463,7 +463,12 @@
       .then(function (sync) { syncID = sync; return sync ? loadEdits().then(function () { return find('items.json', sync, false); }) : null; })
       .then(function (id) {
         if (!id) { forget(); data = null; $('grid').innerHTML = ''; $('empty').textContent = t('noSync'); $('tags').innerHTML = ''; $('count').textContent = ''; $('synced').textContent = ''; return; }
-        return api(API + '/' + id + '?alt=media').then(function (r) { return r.json(); }).then(function (j) {
+        // 앱 정보(app.json: 앱 버전 · 체크한 항목 아래로 설정)도 함께 받는다. 없으면 예전 앱이라 새 기능을 쓰지 않는다.
+        var info = find('app.json', syncID, false)
+          .then(function (aid) { return aid ? api(API + '/' + aid + '?alt=media').then(function (r) { return r.json(); }) : null; })
+          .catch(function (e) { if (e.message === '401') throw e; return null; });
+        return Promise.all([api(API + '/' + id + '?alt=media').then(function (r) { return r.json(); }), info]).then(function (got) {
+          var j = got[0]; j.app = got[1];
           data = j; render(); remember();
           return before !== j.updatedAt;
         });
@@ -609,13 +614,15 @@
     $('dtitle').textContent = (it.favorite ? '★ ' : '') + (it.title || '');
     var pg = it.kind === 'memo' && !it.locked ? progressText(it.text) : null;
     if (pg) {
-      // 진행 뱃지 앞: 앱 설정 "체크한 항목을 아래로 보내기"가 켜졌는지 알리는 아이콘 (꺼짐이면 회색 + 빗금), 설명은 말풍선 툴팁으로
-      var off = !!data && data.sinkDone === false;
-      var si = document.createElement('span'); si.className = 'sink' + (off ? ' off' : '');
-      var tipText = t(off ? 'sinkOff' : 'sinkOn'); si.setAttribute('role', 'img'); si.setAttribute('aria-label', tipText);
-      si.onmouseenter = function () { showTip(si, tipText); }; si.onmouseleave = hideTip;
-      si.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10v10H3z' + (off ? '' : 'M5.5 12l2 2 3.5-4') + 'M19 5v14M16.5 7.5L19 5l2.5 2.5M16.5 16.5L19 19l2.5-2.5' + (off ? 'M3 21L22 3' : '') + '"/></svg>';
-      $('dtitle').appendChild(si);
+      if (data && data.app) {   // 앱 정보가 없는 예전 앱은 이 기능이 없어 아이콘도 없다
+        // 진행 뱃지 앞: 앱 설정 "체크한 항목을 아래로 보내기"가 켜졌는지 알리는 아이콘 (꺼짐이면 회색 + 빗금), 설명은 말풍선 툴팁으로
+        var off = data.app.sinkDone === false;
+        var si = document.createElement('span'); si.className = 'sink' + (off ? ' off' : '');
+        var tipText = t(off ? 'sinkOff' : 'sinkOn'); si.setAttribute('role', 'img'); si.setAttribute('aria-label', tipText);
+        si.onmouseenter = function () { showTip(si, tipText); }; si.onmouseleave = hideTip;
+        si.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10v10H3z' + (off ? '' : 'M5.5 12l2 2 3.5-4') + 'M19 5v14M16.5 7.5L19 5l2.5 2.5M16.5 16.5L19 19l2.5-2.5' + (off ? 'M3 21L22 3' : '') + '"/></svg>';
+        $('dtitle').appendChild(si);
+      }
       var pb = document.createElement('span'); pb.className = 'prog'; pb.textContent = pg; $('dtitle').appendChild(pb);
     }
   }
@@ -1016,9 +1023,9 @@
 
   // 체크 메모: 줄 앞 ☐ / ☑ 를 체크박스로 보이고, 누르면 잠시 모았다가 저장 (앱과 같은 글 형식)
   // 이어진 체크 항목 묶음마다 체크한 줄(☑)을 아래로 모은다 (서로의 순서는 그대로) — 앱 Checklist.sunk 와 같게
-  // 앱 설정 "체크한 항목을 아래로 보내기"가 꺼져 있으면(items.json 의 sinkDone === false) 그대로 둔다. 값이 없는 예전 앱은 켜짐으로.
+  // 앱 설정 "체크한 항목을 아래로 보내기"가 꺼져 있거나(app.json 의 sinkDone === false), 앱 정보가 없는 예전 앱이면 그대로 둔다.
   function sinkDone(text) {
-    if (data && data.sinkDone === false) return text;
+    if (!(data && data.app) || data.app.sinkDone === false) return text;
     var rows = text.split('\n'), out = [], i = 0;
     function isChk(l) { return l.slice(0, 2) === '☐ ' || l.slice(0, 2) === '☑ '; }
     while (i < rows.length) {
