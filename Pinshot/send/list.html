@@ -598,7 +598,8 @@
     (data.items || []).forEach(function (it) {
       if (drawn[it.id] && !it.locked && drawn[it.id].updatedAt > (it.updatedAt || '')) it = Object.assign({}, it, { pending: true, drawFile: drawn[it.id].file });
       var e = byID[it.id];
-      if (!e || it.locked || !(e.updatedAt > (it.updatedAt || ''))) return out.push(it);
+      // 사본을 넘긴다: 상세 창이 체크할 때 항목의 글을 바로 바꾸는데, 아이폰에서 받은 원본(data.items)까지 바뀌면 안 된다 (같은지 비교하는 기준)
+      if (!e || it.locked || !(e.updatedAt > (it.updatedAt || ''))) return out.push(Object.assign({}, it));
       if (e.op === 'delete') return;
       var copy = Object.assign({}, it, { pending: true });
       if (e.title) copy.title = e.title;
