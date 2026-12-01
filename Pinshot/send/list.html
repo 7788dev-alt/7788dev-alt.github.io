@@ -109,6 +109,13 @@
   dialog.side { position: fixed; inset: 0 0 0 auto; margin: 0; z-index: 50; width: var(--pw); max-width: var(--pw); height: 100vh; max-height: 100vh; border-width: 0 0 0 1px; border-radius: 0; box-shadow: -6px 0 24px rgba(0,0,0,.12); }
   dialog.side .dlg { height: 100vh; max-height: 100vh; }
   dialog.side .db { flex: 1; }
+  /* 패널 왼쪽 가장자리: 마우스를 올리면 파란 선이 보이고 끌어서 너비 조절 */
+  #dgrip { display: none; position: absolute; top: 0; bottom: 0; left: 0; width: 8px; z-index: 2; cursor: col-resize; touch-action: none; }
+  #dgrip::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--accent); opacity: 0; transition: opacity .15s; }
+  #dgrip:hover::after, #dgrip.on::after { opacity: 1; transition-delay: .1s; }
+  #dgrip.on::after { transition-delay: 0s; }
+  dialog.side:not(.big) #dgrip { display: block; }
+  body.resizing { cursor: col-resize; user-select: none; -webkit-user-select: none; }
   #dpane { display: flex; padding: 4px; }
   #dpane svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .it.cur { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
@@ -159,6 +166,12 @@
   .stage img { margin: 0; user-select: none; -webkit-user-drag: none; }
   .stage canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; border-radius: 10px; }
   .pics > div { position: relative; }
+  /* 패널에서 그림 위 휠 = 확대 · 축소, 끌기 = 이동 (크게 보기와 같은 동작) */
+  dialog.side:not(.big) .pics { overflow-x: auto; overflow-y: hidden; cursor: grab; flex: none; }
+  dialog.side:not(.big) .pics.drag { cursor: grabbing; }
+  dialog.side:not(.big) .pics img { user-select: none; -webkit-user-drag: none; }
+  dialog.side:not(.big) .pics.zm > div { width: calc(var(--z) * 100%); margin: 0 auto; }
+  dialog.side:not(.big) .pics.zm img:not(.ovl) { max-width: none; width: 100%; }
   .pics img.ovl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
   .ed input, .ed textarea { font: inherit; font-size: 15px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
   .ed textarea { min-height: 220px; resize: vertical; }
@@ -226,7 +239,7 @@
   <div class="err" id="err" hidden></div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog id="dlg"><div class="dlg">
+<dialog id="dlg"><div id="dgrip" aria-hidden="true"></div><div class="dlg">
   <div class="dh"><b id="dtitle"></b>
     <span class="zc" id="zctl" hidden><button type="button" id="zout">−</button><span id="zpct">100%</span><button type="button" id="zin">+</button><button type="button" id="z1" data-i18n="actual">원본 크기</button></span>
     <button class="plain" id="dpane" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM15 4v16"/></svg></button>
@@ -1409,7 +1422,35 @@
     var b = $('dpane'), side = $('dlg').classList.contains('side');
     b.hidden = !wide();
     b.title = t(side ? 'paneModal' : 'paneSide'); b.setAttribute('aria-label', b.title);
+    // 패널일 때는 가운데 창(팝업) 모양, 가운데 창일 때는 오른쪽 패널 모양
+    b.querySelector('path').setAttribute('d', side ? 'M3 5h18v14H3zM7 9h10v6H7z' : 'M4 4h16v16H4zM15 4v16');
   }
+  // 패널 너비: 왼쪽 가장자리를 끌어 바꾸고 기억해 둔다
+  var PW_STORE = 'pinshot.pw', pw = 0;
+  try { pw = parseInt(localStorage.getItem(PW_STORE), 10) || 0; } catch (e) {}
+  function applyPw() {
+    if (!pw) { document.documentElement.style.removeProperty('--pw'); return; }
+    var max = Math.max(360, Math.min(1000, window.innerWidth - 420));
+    document.documentElement.style.setProperty('--pw', Math.round(Math.min(max, Math.max(360, pw))) + 'px');
+  }
+  applyPw();
+  $('dgrip').addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    var g = $('dgrip'); g.setPointerCapture(e.pointerId); g.classList.add('on'); document.body.classList.add('resizing');
+    function move(ev) { pw = window.innerWidth - ev.clientX; applyPw(); }
+    function up() {
+      g.classList.remove('on'); document.body.classList.remove('resizing');
+      g.removeEventListener('pointermove', move); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up);
+      pw = $('dlg').getBoundingClientRect().width;   // 실제로 맞춰진 너비로 기억
+      try { localStorage.setItem(PW_STORE, String(Math.round(pw))); } catch (e2) {}
+    }
+    g.addEventListener('pointermove', move); g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+  });
+  // 두 번 누르면 기본 너비로
+  $('dgrip').addEventListener('dblclick', function () {
+    pw = 0; applyPw(); try { localStorage.removeItem(PW_STORE); } catch (e) {}
+  });
   function markCur() {
     var id = sideOpen() && shown ? shown.id : null;
     Array.prototype.forEach.call(document.querySelectorAll('#grid .it'), function (el) { el.classList.toggle('cur', el.dataset.id === id); });
@@ -1420,6 +1461,7 @@
     openDlg();
   });
   window.addEventListener('resize', function () {
+    applyPw();
     if (big) return;
     if ($('dlg').open && $('dlg').classList.contains('side') !== wantSide()) openDlg(); else paneButton();
   });
@@ -1471,6 +1513,36 @@
   function endDrag() { drag = null; $('dbody').classList.remove('drag'); }
   $('dbody').addEventListener('pointerup', endDrag);
   $('dbody').addEventListener('pointercancel', endDrag);
+  // 패널 확대: 그림 위에서 휠로 확대 · 축소 (커서 자리 기준), 끌어서 이동, 두 번 누르면 원래 크기
+  function sideZoom(e) { return sideOpen() && !big && e.target.closest && e.target.closest('.pics'); }
+  $('dbody').addEventListener('wheel', function (e) {
+    var p = sideZoom(e); if (!p) return;
+    e.preventDefault();
+    var db = $('dbody'), dr = db.getBoundingClientRect(), pr = p.getBoundingClientRect();
+    var z0 = p._z || 1, z = Math.min(8, Math.max(0.25, z0 * Math.exp(-e.deltaY * 0.0015))), k = z / z0;
+    var top = pr.top - dr.top + db.scrollTop;   // 본문 안에서 그림이 시작하는 높이
+    var xIn = p.scrollLeft + (e.clientX - pr.left), yIn = db.scrollTop + (e.clientY - dr.top) - top;
+    p._z = z; p.style.setProperty('--z', z); p.classList.toggle('zm', Math.abs(z - 1) > 0.001);
+    p.scrollLeft = xIn * k - (e.clientX - pr.left);
+    db.scrollTop = top + yIn * k - (e.clientY - dr.top);
+  }, { passive: false });
+  var sdrag = null;
+  $('dbody').addEventListener('pointerdown', function (e) {
+    var p = sideZoom(e); if (!p || e.button !== 0) return;
+    sdrag = { p: p, x: e.clientX, y: e.clientY }; p.classList.add('drag'); p.setPointerCapture(e.pointerId);
+  });
+  $('dbody').addEventListener('pointermove', function (e) {
+    if (!sdrag) return;
+    sdrag.p.scrollLeft -= e.clientX - sdrag.x; $('dbody').scrollTop -= e.clientY - sdrag.y;
+    sdrag.x = e.clientX; sdrag.y = e.clientY;
+  });
+  function endSideDrag() { if (sdrag) sdrag.p.classList.remove('drag'); sdrag = null; }
+  $('dbody').addEventListener('pointerup', endSideDrag);
+  $('dbody').addEventListener('pointercancel', endSideDrag);
+  $('dbody').addEventListener('dblclick', function (e) {
+    var p = sideZoom(e); if (!p) return;
+    p._z = 1; p.style.removeProperty('--z'); p.classList.remove('zm'); p.scrollLeft = 0;
+  });
   $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg') && !$('dclose').disabled && canLeave()) $('dlg').close(); });
 
   // 썸네일은 화면에 보일 때만 받는다
