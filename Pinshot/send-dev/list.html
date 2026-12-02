@@ -201,7 +201,7 @@
   .toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 1000; background: var(--ink); color: var(--card); font-size: 14px; padding: 9px 16px; border-radius: 20px; box-shadow: 0 4px 16px rgba(0,0,0,.2); opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90vw; }
   .toast.on { opacity: 1; }
   #synced { display: inline-flex; align-items: center; gap: 4px; }
-  #synced .phone { font-size: 15px; line-height: 1; }
+  #synced .phone { width: 16px; height: 16px; flex: none; }
   #synced.stale { color: var(--lock); font-weight: 600; cursor: help; }
   .who { font-size: 13px; color: var(--ink2); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 </style>
@@ -754,8 +754,8 @@
     // 아이폰 반영 대기가 있는데 앱이 하루 넘게 올리지 않았으면: 앱의 구글 연결이 풀렸거나 동기화가 꺼졌을 수 있다 → 주황 + 말풍선
     var all = merged(), sy = $('synced');
     var stale = all.some(function (it) { return it.pending; }) && Date.now() - new Date(data.updatedAt).getTime() > 24 * 3600 * 1000;
-    // 앞에 컬러 폰 이모지. 설명은 다른 아이콘과 같은 공통 말풍선(showTip)으로만 — 브라우저 기본 title 은 겹쳐 뜨므로 쓰지 않는다
-    sy.innerHTML = '<span class="phone" aria-hidden="true">📱</span>';
+    // 앞에 컬러 폰 그림 (이모지는 Windows 에서 어둡고 작게 보여 직접 그린다: 파란 몸통 · 밝은 화면). 설명은 다른 아이콘과 같은 공통 말풍선(showTip)으로만 — 브라우저 기본 title 은 겹쳐 뜨므로 쓰지 않는다
+    sy.innerHTML = '<svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3" fill="#2f7cf6"/><rect x="6.8" y="4.2" width="10.4" height="15" rx="1.2" fill="#e8f1ff"/><rect x="7.8" y="5.4" width="8.4" height="3.2" rx=".8" fill="#7fb2ff"/><rect x="7.8" y="9.6" width="5.6" height="1.6" rx=".8" fill="#b9d4ff"/><rect x="7.8" y="12.4" width="7" height="1.6" rx=".8" fill="#b9d4ff"/><rect x="10" y="2.4" width="4" height="1" rx=".5" fill="#1a4fb3"/><rect x="10" y="20.3" width="4" height="1" rx=".5" fill="#9cc2ff"/></svg>';
     sy.appendChild(document.createTextNode((stale ? '⚠ ' : '') + t('synced', { t: fmt(data.updatedAt) })));
     sy.classList.toggle('stale', stale);
     sy.onmouseenter = stale ? function () { showTip(sy, t('staleSync')); } : null;
