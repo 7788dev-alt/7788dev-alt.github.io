@@ -200,6 +200,8 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 1000; background: var(--ink); color: var(--card); font-size: 14px; padding: 9px 16px; border-radius: 20px; box-shadow: 0 4px 16px rgba(0,0,0,.2); opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90vw; }
   .toast.on { opacity: 1; }
+  #synced { display: inline-flex; align-items: center; gap: 4px; }
+  #synced svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   #synced.stale { color: var(--lock); font-weight: 600; cursor: help; }
   .who { font-size: 13px; color: var(--ink2); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 </style>
@@ -752,11 +754,13 @@
     // 아이폰 반영 대기가 있는데 앱이 하루 넘게 올리지 않았으면: 앱의 구글 연결이 풀렸거나 동기화가 꺼졌을 수 있다 → 주황 + 말풍선
     var all = merged(), sy = $('synced');
     var stale = all.some(function (it) { return it.pending; }) && Date.now() - new Date(data.updatedAt).getTime() > 24 * 3600 * 1000;
-    sy.textContent = (stale ? '⚠ ' : '') + t('synced', { t: fmt(data.updatedAt) });
+    // 앞에 폰 아이콘 (Tabler device-mobile). 설명은 다른 아이콘과 같은 공통 말풍선(showTip)으로만 — 브라우저 기본 title 은 겹쳐 뜨므로 쓰지 않는다
+    sy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 4h2M12 17v.01"/></svg>';
+    sy.appendChild(document.createTextNode((stale ? '⚠ ' : '') + t('synced', { t: fmt(data.updatedAt) })));
     sy.classList.toggle('stale', stale);
     sy.onmouseenter = stale ? function () { showTip(sy, t('staleSync')); } : null;
     sy.onmouseleave = stale ? hideTip : null;
-    if (stale) sy.setAttribute('title', t('staleSync')); else sy.removeAttribute('title');
+    if (stale) sy.setAttribute('aria-label', sy.textContent + ' — ' + t('staleSync')); else sy.removeAttribute('aria-label');
     var inTab = all.filter(function (it) { return tab === 'note' ? it.note : !it.note; });
     // 그룹 줄
     var gnames = groupNames(), gsel = groupSel[tab];
