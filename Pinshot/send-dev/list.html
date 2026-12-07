@@ -731,11 +731,11 @@
     tipEl.style.left = left + 'px'; tipEl.style.top = (r.bottom + 9) + 'px';
     tipEl.style.setProperty('--ax', Math.max(12, Math.min(mid - left, w - 12)) + 'px');
   }
-  // PC 에서 즐겨찾기 · 보정: 잠기지 않고 아이폰에 이미 있는 항목, 앱 1.5 이상 (예전 앱은 이 값을 읽지 않아 반영되지 않는다)
+  // PC 에서 즐겨찾기 · 보정: 잠기지 않고 아이폰에 이미 있는 항목, 앱 1.5.1 이상 (예전 앱은 이 값을 읽지 않아 반영되지 않는다)
   function canFavorite(it) {
     var v = data && data.app && data.app.appVersion;
     if (!v || it.locked || it.isNew) return false;
-    var a = String(v).split('.').map(Number), need = [1, 5, 0];
+    var a = String(v).split('.').map(Number), need = [1, 5, 1];
     for (var i = 0; i < 3; i++) { if ((a[i] || 0) !== need[i]) return (a[i] || 0) > need[i]; }
     return true;
   }
@@ -1351,7 +1351,7 @@
       };
       acts.appendChild(dr);
     }
-    // 보정 (밝기 · 대비 · 채도): 그림 항목 · 노트, 앱 1.5 이상
+    // 보정 (밝기 · 대비 · 채도): 그림 항목 · 노트, 앱 1.5.1 이상
     if (it.kind !== 'memo' && (it.images || []).length && canFavorite(it)) {
       var ad = document.createElement('button'); ad.type = 'button'; ad.className = 'ghost'; ad.textContent = t('adjust');
       ad.onclick = function () {
