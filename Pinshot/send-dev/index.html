@@ -111,6 +111,19 @@
   .about b { font-size: 15px; }
   .about .store { align-self: flex-start; font-size: 14px; font-weight: 600; text-decoration: none; color: #fff; background: #000; border-radius: 10px; padding: 8px 16px; }
   @media (prefers-color-scheme: dark) { .about .store { background: #fff; color: #000; } }
+  .qi .fileic { width: 72px; height: 54px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: var(--bg); color: var(--accent); }
+  .qi .fileic svg { width: 26px; height: 26px; }
+  .pane-h { display: none; font-size: 15px; margin: 0; color: var(--ink2); }
+  .waitgrid { display: flex; flex-direction: column; gap: 14px; }
+  /* PC 처럼 넓은 화면: 보내기 · 받음을 탭 대신 나란히, 연결 전 화면은 QR 과 유지 방식을 나란히 */
+  @media (min-width: 1000px) {
+    main { max-width: 1120px; }
+    .waitgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    #ptabs { display: none; }
+    .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .panes > [hidden] { display: flex !important; }
+    .pane-h { display: block; }
+  }
   .pen canvas { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; touch-action: none; cursor: crosshair; background: #fff; }
 </style>
 </head>
@@ -128,6 +141,7 @@
   <section id="wait">
     <div style="display:flex;flex-direction:column;gap:14px">
       <p data-i18n-html="intro">아이폰 카메라로 QR을 비추거나, Pinshot의 + &gt; <b>PC에서 받기</b>에 아래 코드를 입력하세요.</p>
+      <div class="waitgrid">
       <div class="pair">
         <div id="qr" aria-label="연결 QR" data-i18n-aria="qrAria"></div>
         <div>
@@ -142,6 +156,7 @@
         <label data-k="day"><input type="radio" name="keep" value="day"><span><b data-i18n="keepDayT">오늘 하루</b><small data-i18n="keepDayD">24시간 유지합니다. 창을 닫았다 열어도 QR 없이 이어집니다.</small></span></label>
         <label data-k="trust"><input type="radio" name="keep" value="trust"><span><b data-i18n="keepTrustT">이 PC 신뢰</b><small data-i18n="keepTrustD">끊을 때까지 이어집니다. 내 PC에서만 고르세요. 이 브라우저에 연결이 저장됩니다.</small></span></label>
       </div>
+      </div>
       <div class="status"><span class="dot"></span><span data-i18n="waiting">아이폰과 연결되기를 기다리는 중…</span></div>
     </div>
   </section>
@@ -155,22 +170,26 @@
         <button type="button" data-tab="send" class="on" role="tab" data-i18n="tabSend">아이폰으로 보내기</button>
         <button type="button" data-tab="inbox" role="tab"><span data-i18n="tabInbox">아이폰에서 받음</span><span class="badge" id="inbadge" hidden></span></button>
       </div>
+      <div class="panes">
       <div id="tsend" style="display:flex;flex-direction:column;gap:12px">
+        <h2 class="pane-h" data-i18n="tabSend">아이폰으로 보내기</h2>
         <div class="drop" id="drop" tabindex="0" data-i18n="drop">여기를 누르고 붙여넣기(Ctrl+V)하거나 이미지를 끌어다 놓으세요. 여러 장이면 아래에 하나씩 쌓입니다.</div>
         <div class="queue" id="queue"></div>
-        <div><button class="plain" id="addmemo" type="button" data-i18n="addMemo">+ 메모 칸 추가</button></div>
+        <div class="row" style="justify-content:flex-start;gap:20px"><button class="plain" id="addmemo" type="button" data-i18n="addMemo">+ 메모 칸 추가</button><button class="plain" id="addfile" type="button" data-i18n="addFile" hidden>+ 파일</button><input type="file" id="filepick" multiple hidden></div>
         <div class="row">
           <button class="plain" id="clear" type="button" data-i18n="clear">모두 비우기</button>
           <button id="send" type="button" disabled>보내기</button>
         </div>
       </div>
       <div id="tinbox" style="display:flex;flex-direction:column;gap:12px" hidden>
+        <h2 class="pane-h" data-i18n="tabInbox">아이폰에서 받음</h2>
         <label class="auto"><input type="checkbox" id="autocopy" checked><span data-i18n-html="autoCopy"><b>글이 오면 바로 복사</b><br>이 창이 앞에 있을 때만 됩니다. 아니면 [복사]를 누르세요.</span></label>
         <div class="inbox" id="inbox"></div>
         <div class="row" id="inboxfoot" hidden>
           <span class="label" data-i18n="inboxNote">받은 것은 이 창에만 있고, 창을 닫으면 사라집니다.</span>
           <button class="plain" id="inclear" type="button" data-i18n="clearAll">모두 지우기</button>
         </div>
+      </div>
       </div>
       <div><button class="plain stop" id="stop" type="button">연결 끝내기</button></div>
       <div class="err" id="err" hidden></div>
@@ -243,7 +262,7 @@
       directTrying: '같은 와이파이인지 확인하는 중… (안 되면 서버를 거쳐 보냅니다)',
       directOff: '<b>서버를 거쳐</b> 주고받습니다 (암호화). 아이폰에서는 글만 받습니다. 같은 와이파이면 자동으로 바로 연결되고 사진도 받습니다.',
       directLog: '같은 와이파이로 바로 연결됐습니다 (서버를 거치지 않음)',
-      toastImg: '아이폰에서 사진이 왔습니다', toastTextCopied: '아이폰에서 글이 와서 복사했습니다', toastText: '아이폰에서 글이 왔습니다', toastFile: '아이폰에서 파일이 왔습니다', file: '파일',
+      toastImg: '아이폰에서 사진이 왔습니다', toastTextCopied: '아이폰에서 글이 와서 복사했습니다', toastText: '아이폰에서 글이 왔습니다', toastFile: '아이폰에서 파일이 왔습니다', file: '파일', addFile: '+ 파일', fileNeedApp: '파일을 보내려면 아이폰 Pinshot을 1.7 이상으로 업데이트하세요.', fileTooBig: '{name}: 파일은 3MB까지 보낼 수 있습니다.', fileNoRelay: '지금 연결로는 파일을 보낼 수 없습니다. 아이폰과 같은 와이파이에서 보내세요.',
       inboxEmpty: '아이폰 Pinshot의 <b>PC 연결 &gt; 보내기</b>에서 보낸 글이 여기에 나옵니다.',
       inboxEmptyPhotos: '아이폰 Pinshot의 <b>PC 연결 &gt; 보내기</b>에서 보낸 글과 사진이 여기에 나옵니다.',
       photo: '사진', chars: '{n}자', viaDirect: ' · 같은 와이파이로 바로', viaServer: ' · 서버 거침',
@@ -291,7 +310,7 @@
       directTrying: 'Checking for the same Wi-Fi… (falls back to the server if not)',
       directOff: '<b>Via server</b> (encrypted). Only text can be received from the iPhone. On the same Wi-Fi it connects directly and photos work too.',
       directLog: 'Connected directly over the same Wi-Fi (no server)',
-      toastImg: 'A photo arrived from your iPhone', toastTextCopied: 'Text arrived from your iPhone and was copied', toastText: 'Text arrived from your iPhone', toastFile: 'A file arrived from your iPhone', file: 'File',
+      toastImg: 'A photo arrived from your iPhone', toastTextCopied: 'Text arrived from your iPhone and was copied', toastText: 'Text arrived from your iPhone', toastFile: 'A file arrived from your iPhone', file: 'File', addFile: '+ File', fileNeedApp: 'Update Pinshot on your iPhone to 1.7 or later to send files.', fileTooBig: '{name}: files can be up to 3MB.', fileNoRelay: "Files can't be sent over this connection. Send them on the same Wi-Fi as your iPhone.",
       inboxEmpty: 'Text sent from <b>PC Connection &gt; Send</b> in Pinshot on your iPhone appears here.',
       inboxEmptyPhotos: 'Text and photos sent from <b>PC Connection &gt; Send</b> in Pinshot on your iPhone appear here.',
       photo: 'Photo', chars: '{n} chars', viaDirect: ' · direct over Wi-Fi', viaServer: ' · via server',
@@ -339,7 +358,7 @@
       directTrying: '同じ Wi-Fi か確認しています…（だめならサーバー経由で送ります）',
       directOff: '<b>サーバー経由</b>でやり取りします（暗号化）。iPhone からはテキストのみ受け取れます。同じ Wi-Fi なら自動で直接つながり、写真も受け取れます。',
       directLog: '同じ Wi-Fi で直接つながりました（サーバーを通しません）',
-      toastImg: 'iPhone から写真が届きました', toastTextCopied: 'iPhone からテキストが届き、コピーしました', toastText: 'iPhone からテキストが届きました', toastFile: 'iPhone からファイルが届きました', file: 'ファイル',
+      toastImg: 'iPhone から写真が届きました', toastTextCopied: 'iPhone からテキストが届き、コピーしました', toastText: 'iPhone からテキストが届きました', toastFile: 'iPhone からファイルが届きました', file: 'ファイル', addFile: '+ ファイル', fileNeedApp: 'ファイルを送るには iPhone の Pinshot を 1.7 以降にアップデートしてください。', fileTooBig: '{name}: ファイルは 3MB まで送れます。', fileNoRelay: 'この接続ではファイルを送れません。iPhone と同じ Wi-Fi で送ってください。',
       inboxEmpty: 'iPhone の Pinshot の <b>PC接続 &gt; 送る</b>から送ったテキストがここに表示されます。',
       inboxEmptyPhotos: 'iPhone の Pinshot の <b>PC接続 &gt; 送る</b>から送ったテキストと写真がここに表示されます。',
       photo: '写真', chars: '{n}文字', viaDirect: ' · 同じ Wi-Fi で直接', viaServer: ' · サーバー経由',
@@ -387,7 +406,7 @@
       directTrying: '正在确认是否在同一 Wi-Fi…（不行则经服务器发送）',
       directOff: '<b>经服务器</b>收发（加密）。只能从 iPhone 接收文字。在同一 Wi-Fi 时会自动直接连接，也能接收照片。',
       directLog: '已通过同一 Wi-Fi 直接连接（不经服务器）',
-      toastImg: '收到来自 iPhone 的照片', toastTextCopied: '收到来自 iPhone 的文字，已复制', toastText: '收到来自 iPhone 的文字', toastFile: '收到来自 iPhone 的文件', file: '文件',
+      toastImg: '收到来自 iPhone 的照片', toastTextCopied: '收到来自 iPhone 的文字，已复制', toastText: '收到来自 iPhone 的文字', toastFile: '收到来自 iPhone 的文件', file: '文件', addFile: '+ 文件', fileNeedApp: '要发送文件，请将 iPhone 上的 Pinshot 更新到 1.7 或更高版本。', fileTooBig: '{name}：文件最大 3MB。', fileNoRelay: '当前连接无法发送文件。请在与 iPhone 相同的 Wi-Fi 下发送。',
       inboxEmpty: '在 iPhone 的 Pinshot 中通过 <b>电脑连接 &gt; 发送</b>发送的文字会显示在这里。',
       inboxEmptyPhotos: '在 iPhone 的 Pinshot 中通过 <b>电脑连接 &gt; 发送</b>发送的文字和照片会显示在这里。',
       photo: '照片', chars: '{n} 字', viaDirect: ' · 同一 Wi-Fi 直连', viaServer: ' · 经服务器',
@@ -454,6 +473,8 @@
   // 고를 수 있는 원본 크기 / 줄인 뒤 보낼 수 있는 크기 (앱 PCReceive.swift 의 maxRelayChunks 와 맞춘다)
   var MAX_IMAGE = 20 * 1024 * 1024;
   var MAX_SEND = 5 * 1024 * 1024;
+  // PC → 아이폰 파일: 앱의 파일 보관함 한도와 같다 (앱 1.7~, 앱이 files 를 알려 와야 보인다)
+  var MAX_FILE = 3000000;
   // 이미지는 보내기 전에 가로 1600px 로 줄인다 (앱도 저장할 때 1600px 로 줄인다). 화소가 너무 많으면 줄이지 않고 원본 그대로.
   var MAX_W = 1600, MAX_AREA = 16000000;
 
@@ -572,7 +593,7 @@
       // 아이폰 앱이 열려 있으면 바로 연결을 시도한다
       setTimeout(function () { rtcOffer(); }, 2500);
       seenKeys = {}; lastId = 'all'; lastActive = Date.now();
-      drawKeep(); show('conn'); drawDirect();
+      drawKeep(); show('conn'); drawDirect(); drawFiles();
       listen();
       startBeat();
       idleTimer = setInterval(checkIdle, 30000);
@@ -709,6 +730,8 @@
     var meta; try { meta = JSON.parse(new TextDecoder().decode(await open(unb64(m.message)))); } catch (e) { return; }
     if (meta.from !== 'phone' || session !== mine) return;
     lastActive = Date.now();
+    // 파일을 받을 수 있는 앱(1.7~)이면 파일 보내기를 보인다
+    if (meta.files && !session.files && (!session.device || !meta.device || meta.device === session.device)) { session.files = true; drawFiles(); }
     // 한 번에 한 기기만 연결한다: 이미 연결된 기기가 아닌 곳에서 온 것은 받지 않는다
     // (기기 번호가 없는 예전 앱은 그대로 받아 준다)
     var other = meta.device && session.device && meta.device !== session.device;
@@ -1006,7 +1029,8 @@
   // 보낼 것: 이미지와 메모 칸을 여러 개 쌓아 두고 한꺼번에 보낸다
   var queue = [], qseq = 0;
   function emptyMemo() { return { id: ++qseq, kind: 'text', text: '' }; }
-  function ready() { return queue.filter(function (q) { return q.kind === 'img' || q.text.trim(); }); }
+  function ready() { return queue.filter(function (q) { return q.kind === 'img' || q.kind === 'file' || q.text.trim(); }); }
+  function drawFiles() { $('addfile').hidden = !(session && session.files); }
   function sync() {
     var n = ready().length;
     $('send').disabled = sending || !n;
@@ -1020,7 +1044,10 @@
     box.innerHTML = '';
     queue.forEach(function (q) {
       var row = document.createElement('div'); row.className = 'qi';
-      if (q.kind === 'img') {
+      if (q.kind === 'file') {
+        var fi = document.createElement('div'); fi.className = 'fileic'; fi.innerHTML = FILEIC; row.appendChild(fi);
+        var fn = document.createElement('span'); fn.className = 'nm'; fn.textContent = q.label; row.appendChild(fn);
+      } else if (q.kind === 'img') {
         var img = document.createElement('img'); img.alt = ''; img.src = q.url; row.appendChild(img);
         var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = q.label || q.name; row.appendChild(nm);
         var dr = document.createElement('button'); dr.type = 'button'; dr.className = 'plain dr'; dr.textContent = t('penDraw');
@@ -1150,6 +1177,22 @@
       draw(); sync();
     });
   }
+  // 이미지가 아닌 파일: 줄이지 않고 그대로, 아이폰의 파일 보관함으로 간다
+  function takeFile(file) {
+    if (!file) return;
+    if (!(session && session.files)) { fail(t('fileNeedApp')); return; }
+    if (file.size > MAX_FILE) { fail(t('fileTooBig', { name: file.name })); return; }
+    fail('');
+    file.arrayBuffer().then(function (buf) {
+      var item = { id: ++qseq, kind: 'file', bytes: new Uint8Array(buf), name: file.name || t('file'), label: (file.name || t('file')) + ' · ' + sizeText(file.size) };
+      var at = queue.findIndex(function (x) { return x.kind === 'text' && !x.text.trim(); });
+      if (at < 0) queue.push(item); else queue.splice(at, 0, item);
+      draw(); sync();
+    });
+  }
+  function takeAny(file) { if (file && /^image\//.test(file.type)) takeImage(file); else takeFile(file); }
+  $('addfile').addEventListener('click', function () { $('filepick').click(); });
+  $('filepick').addEventListener('change', function () { Array.prototype.forEach.call($('filepick').files, takeFile); $('filepick').value = ''; });
   function onPaste(e) {
     var items = (e.clipboardData && e.clipboardData.items) || [], found = false;
     for (var i = 0; i < items.length; i++) if (items[i].type.indexOf('image') === 0) { found = true; takeImage(items[i].getAsFile()); }
@@ -1158,7 +1201,7 @@
   $('drop').addEventListener('paste', onPaste);
   document.addEventListener('paste', function (e) { if (!$('conn').hidden && e.target === document.body) onPaste(e); });
   ['dragenter', 'dragover'].forEach(function (n) { $('drop').addEventListener(n, function (e) { e.preventDefault(); $('drop').classList.add('over'); }); });
-  ['dragleave', 'drop'].forEach(function (n) { $('drop').addEventListener(n, function (e) { e.preventDefault(); $('drop').classList.remove('over'); if (n === 'drop') Array.prototype.forEach.call(e.dataTransfer.files, takeImage); }); });
+  ['dragleave', 'drop'].forEach(function (n) { $('drop').addEventListener(n, function (e) { e.preventDefault(); $('drop').classList.remove('over'); if (n === 'drop') Array.prototype.forEach.call(e.dataTransfer.files, takeAny); }); });
   $('addmemo').addEventListener('click', function () {
     queue.push(emptyMemo()); draw(); sync();
     var boxes = $('queue').querySelectorAll('textarea'); if (boxes.length) boxes[boxes.length - 1].focus();
@@ -1184,6 +1227,10 @@
           if (await rtcSend(rid, { type: 'image', name: q.name }, q.bytes)) direct++;
           else await post({ type: 'image', name: q.name, rid: rid }, q.bytes);
           if (q.url) URL.revokeObjectURL(q.url);
+        } else if (q.kind === 'file') {
+          if (await rtcSend(rid, { type: 'file', name: q.name }, q.bytes)) direct++;
+          else if (relay !== 'f') throw new Error(t('fileNoRelay'));
+          else await post({ type: 'file', name: q.name, rid: rid }, q.bytes);
         } else {
           var text = q.text.trim(), bytes = new TextEncoder().encode(text);
           // 긴 글도 한 메시지 크기 한도에 걸리지 않게 바이트 조각으로 보낸다
