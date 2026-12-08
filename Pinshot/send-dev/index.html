@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 주고받기</title>
-<meta name="description" content="PC와 아이폰 사이에 글 · 이미지를 로그인 없이 주고받는 Pinshot 연결 페이지. QR만 찍으면 바로 연결되고, 내용은 암호화돼 전달됩니다.">
+<title>Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 · 파일 주고받기</title>
+<meta name="description" content="PC와 아이폰 사이에 글 · 이미지 · 파일을 로그인 없이 주고받는 Pinshot 연결 페이지. QR만 찍으면 바로 연결되고, 내용은 암호화돼 전달됩니다.">
 <meta name="apple-itunes-app" content="app-id=6829664152">
 <link rel="alternate" hreflang="ko" href="https://7788dev-alt.github.io/Pinshot/send/?lang=ko">
 <link rel="alternate" hreflang="en" href="https://7788dev-alt.github.io/Pinshot/send/?lang=en">
@@ -16,8 +16,8 @@
 <link rel="alternate" hreflang="x-default" href="https://7788dev-alt.github.io/Pinshot/send/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pinshot">
-<meta property="og:title" content="Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 주고받기">
-<meta property="og:description" content="QR만 찍으면 로그인 없이 PC와 아이폰이 글 · 이미지를 주고받습니다.">
+<meta property="og:title" content="Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 · 파일 주고받기">
+<meta property="og:description" content="QR만 찍으면 로그인 없이 PC와 아이폰이 글 · 이미지 · 파일을 주고받습니다.">
 <meta property="og:url" content="https://7788dev-alt.github.io/Pinshot/send/">
 <meta property="og:image" content="https://7788dev-alt.github.io/Pinshot/send/apple-touch-icon.png">
 <style>
@@ -242,7 +242,7 @@
       send: '보내기', sendN: '{n}개 보내기', sending: '보내는 중…',
       autoCopy: '<b>글이 오면 바로 복사</b><br>이 창이 앞에 있을 때만 됩니다. 아니면 [복사]를 누르세요.',
       inboxNote: '받은 것은 이 창에만 있고, 창을 닫으면 사라집니다.', again: '새로 연결',
-      footer: '아이폰에서 PC로는 글을 보낼 수 있고, 같은 와이파이면 사진도 받습니다. 아이폰과 같은 와이파이면 서버를 거치지 않고 바로 보냅니다. 아니면 이 페이지에서 암호화돼 중계 서버를 거쳐 가고, 서버에는 암호화된 채로만 남았다가 아이폰이 받으면 지워집니다. 이미지는 보내기 전에 줄여서 보냅니다 (가로 1600px).',
+      footer: '아이폰에서 PC로는 글을 보낼 수 있고, 같은 와이파이면 사진도 받습니다. 아이폰 앱 1.7 이상이면 파일(3MB까지)도 주고받습니다: 아이폰의 파일 보관함에서 PC로, 이 페이지에서 아이폰의 파일 보관함으로. 아이폰과 같은 와이파이면 서버를 거치지 않고 바로 보냅니다. 아니면 이 페이지에서 암호화돼 중계 서버를 거쳐 가고, 서버에는 암호화된 채로만 남았다가 아이폰이 받으면 지워집니다. 이미지는 보내기 전에 줄여서 보냅니다 (가로 1600px). 파일은 줄이지 않고 그대로 보냅니다.',
       relay: '(중계: {name})', browser: '브라우저',
       busyPhone: '다른 아이폰이 연결하려 해서 막았습니다 (한 번에 한 기기만)', busyPad: '다른 아이패드가 연결하려 해서 막았습니다 (한 번에 한 기기만)',
       gotPhone: '아이폰이 {n}개를 가져갔습니다', gotPad: '아이패드가 {n}개를 가져갔습니다',
@@ -263,8 +263,8 @@
       directOff: '<b>서버를 거쳐</b> 주고받습니다 (암호화). 아이폰에서는 글만 받습니다. 같은 와이파이면 자동으로 바로 연결되고 사진도 받습니다.',
       directLog: '같은 와이파이로 바로 연결됐습니다 (서버를 거치지 않음)',
       toastImg: '아이폰에서 사진이 왔습니다', toastTextCopied: '아이폰에서 글이 와서 복사했습니다', toastText: '아이폰에서 글이 왔습니다', toastFile: '아이폰에서 파일이 왔습니다', file: '파일', addFile: '+ 파일', fileNeedApp: '파일을 보내려면 아이폰 Pinshot을 1.7 이상으로 업데이트하세요.', fileTooBig: '{name}: 파일은 3MB까지 보낼 수 있습니다.', fileNoRelay: '지금 연결로는 파일을 보낼 수 없습니다. 아이폰과 같은 와이파이에서 보내세요.',
-      inboxEmpty: '아이폰 Pinshot의 <b>PC 연결 &gt; 보내기</b>에서 보낸 글이 여기에 나옵니다.',
-      inboxEmptyPhotos: '아이폰 Pinshot의 <b>PC 연결 &gt; 보내기</b>에서 보낸 글과 사진이 여기에 나옵니다.',
+      inboxEmpty: '아이폰 Pinshot의 <b>PC 연결 &gt; 보내기</b>에서 보낸 글, <b>파일 보관함</b>에서 보낸 파일(앱 1.7 이상)이 여기에 나옵니다.',
+      inboxEmptyPhotos: '아이폰 Pinshot의 <b>PC 연결 &gt; 보내기</b>에서 보낸 글과 사진, <b>파일 보관함</b>에서 보낸 파일(앱 1.7 이상)이 여기에 나옵니다.',
       photo: '사진', chars: '{n}자', viaDirect: ' · 같은 와이파이로 바로', viaServer: ' · 서버 거침',
       copy: '복사', copied: '복사됨', copyFail: '복사하지 못했습니다. 글을 끌어 골라 복사하세요.',
       copyImage: '이미지 복사', copyImageFail: '이 브라우저는 이미지 복사를 못 합니다. [저장]을 쓰세요.',
@@ -273,8 +273,8 @@
       pasted: '붙여넣은 이미지', sendFail: '보내지 못했습니다. 인터넷 연결을 확인하세요.',
       sentLog: '{n}개를 보냈습니다', sentAllDirect: ' (서버 없이 바로)', sentSomeDirect: ' ({n}개는 서버 없이 바로)',
       unavailable: '사용 불가', noCrypto: '이 브라우저에서는 암호화를 쓸 수 없습니다.',
-      docTitle: 'Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 주고받기', metaDesc: 'PC와 아이폰 사이에 글 · 이미지를 로그인 없이 주고받는 Pinshot 연결 페이지. QR만 찍으면 바로 연결되고, 내용은 암호화돼 전달됩니다.',
-      aboutT: 'Pinshot — 아이폰 플로팅 메모 · 화면 위 캡쳐 고정', aboutD: '캡쳐한 이미지나 메모를 작은 창(화면 속 화면)으로 띄워 다른 앱 위에 고정해 두는 아이폰 · 아이패드 앱입니다. 이 페이지로 로그인 없이 PC와 아이폰이 글 · 이미지를 주고받습니다.', appStore: 'App Store에서 받기'
+      docTitle: 'Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 · 파일 주고받기', metaDesc: 'PC와 아이폰 사이에 글 · 이미지 · 파일을 로그인 없이 주고받는 Pinshot 연결 페이지. QR만 찍으면 바로 연결되고, 내용은 암호화돼 전달됩니다.',
+      aboutT: 'Pinshot — 아이폰 플로팅 메모 · 화면 위 캡쳐 고정', aboutD: '캡쳐한 이미지나 메모를 작은 창(화면 속 화면)으로 띄워 다른 앱 위에 고정해 두는 아이폰 · 아이패드 앱입니다. 이 페이지로 로그인 없이 PC와 아이폰이 글 · 이미지 · 파일을 주고받습니다.', appStore: 'App Store에서 받기'
     },
     en: {
       title: 'Pinshot: Send & Receive', navSend: 'Send & Receive', navList: 'My List',
@@ -290,7 +290,7 @@
       send: 'Send', sendN: 'Send {n}', sending: 'Sending…',
       autoCopy: '<b>Copy text as soon as it arrives</b><br>Works only while this window is in front. Otherwise click [Copy].',
       inboxNote: 'Received items exist only in this window and disappear when you close it.', again: 'New Connection',
-      footer: 'You can send text from iPhone to PC, and photos too on the same Wi-Fi. On the same Wi-Fi as your iPhone, items go directly without a server. Otherwise they’re encrypted in this page and pass through a relay server, where they stay encrypted and are deleted once your iPhone receives them. Images are resized before sending (1600 px wide).',
+      footer: 'You can send text from iPhone to PC, and photos too on the same Wi-Fi. With the iPhone app 1.7 or later you can also exchange files (up to 3MB): from the File Vault on your iPhone to PC, and from this page into the File Vault on your iPhone. On the same Wi-Fi as your iPhone, items go directly without a server. Otherwise they’re encrypted in this page and pass through a relay server, where they stay encrypted and are deleted once your iPhone receives them. Images are resized before sending (1600 px wide); files are sent as they are.',
       relay: '(relay: {name})', browser: 'Browser',
       busyPhone: 'Blocked another iPhone from connecting (one device at a time)', busyPad: 'Blocked another iPad from connecting (one device at a time)',
       gotPhone: 'iPhone took {n} item(s)', gotPad: 'iPad took {n} item(s)',
@@ -311,8 +311,8 @@
       directOff: '<b>Via server</b> (encrypted). Only text can be received from the iPhone. On the same Wi-Fi it connects directly and photos work too.',
       directLog: 'Connected directly over the same Wi-Fi (no server)',
       toastImg: 'A photo arrived from your iPhone', toastTextCopied: 'Text arrived from your iPhone and was copied', toastText: 'Text arrived from your iPhone', toastFile: 'A file arrived from your iPhone', file: 'File', addFile: '+ File', fileNeedApp: 'Update Pinshot on your iPhone to 1.7 or later to send files.', fileTooBig: '{name}: files can be up to 3MB.', fileNoRelay: "Files can't be sent over this connection. Send them on the same Wi-Fi as your iPhone.",
-      inboxEmpty: 'Text sent from <b>PC Connection &gt; Send</b> in Pinshot on your iPhone appears here.',
-      inboxEmptyPhotos: 'Text and photos sent from <b>PC Connection &gt; Send</b> in Pinshot on your iPhone appear here.',
+      inboxEmpty: 'Text sent from <b>PC Connection &gt; Send</b> and files sent from the <b>File Vault</b> (app 1.7 or later) in Pinshot on your iPhone appear here.',
+      inboxEmptyPhotos: 'Text and photos sent from <b>PC Connection &gt; Send</b> and files sent from the <b>File Vault</b> (app 1.7 or later) in Pinshot on your iPhone appear here.',
       photo: 'Photo', chars: '{n} chars', viaDirect: ' · direct over Wi-Fi', viaServer: ' · via server',
       copy: 'Copy', copied: 'Copied', copyFail: 'Couldn’t copy. Select the text and copy it.',
       copyImage: 'Copy Image', copyImageFail: 'This browser can’t copy images. Use [Save].',
@@ -321,8 +321,8 @@
       pasted: 'Pasted image', sendFail: 'Couldn’t send. Check your internet connection.',
       sentLog: 'Sent {n}', sentAllDirect: ' (direct, no server)', sentSomeDirect: ' ({n} direct, no server)',
       unavailable: 'Unavailable', noCrypto: 'Encryption isn’t available in this browser.',
-      docTitle: 'Pinshot for PC — Send text & images between iPhone and PC', metaDesc: 'Send text and images between your PC and iPhone without signing in. Scan a QR code with Pinshot to connect; everything is encrypted in transit.',
-      aboutT: 'Pinshot — Floating notes & pinned screenshots for iPhone', aboutD: 'An iPhone and iPad app that pins screenshots and notes in a small floating window (Picture in Picture) on top of other apps. Use this page to send text and images between your PC and iPhone, no sign-in needed.', appStore: 'Download on the App Store'
+      docTitle: 'Pinshot for PC — Send text, images & files between iPhone and PC', metaDesc: 'Send text, images and files between your PC and iPhone without signing in. Scan a QR code with Pinshot to connect; everything is encrypted in transit.',
+      aboutT: 'Pinshot — Floating notes & pinned screenshots for iPhone', aboutD: 'An iPhone and iPad app that pins screenshots and notes in a small floating window (Picture in Picture) on top of other apps. Use this page to send text, images and files between your PC and iPhone, no sign-in needed.', appStore: 'Download on the App Store'
     },
     ja: {
       title: 'Pinshot 送受信', navSend: '送受信', navList: 'マイリスト',
@@ -338,7 +338,7 @@
       send: '送信', sendN: '{n}件送信', sending: '送信中…',
       autoCopy: '<b>テキストが届いたらすぐコピー</b><br>このウインドウが前面にあるときだけ動作します。そうでなければ［コピー］を押してください。',
       inboxNote: '受け取ったものはこのウインドウにだけあり、閉じると消えます。', again: '新しく接続',
-      footer: 'iPhone から PC へテキストを送れます。同じ Wi-Fi なら写真も受け取れます。iPhone と同じ Wi-Fi ならサーバーを通さず直接送ります。そうでない場合はこのページで暗号化され中継サーバーを経由し、サーバーには暗号化されたまま残り、iPhone が受け取ると削除されます。画像は送る前に縮小します（横 1600px）。',
+      footer: 'iPhone から PC へテキストを送れます。同じ Wi-Fi なら写真も受け取れます。iPhone アプリ 1.7 以降ならファイル（3MB まで）もやり取りできます：iPhone のファイル保管庫から PC へ、このページから iPhone のファイル保管庫へ。iPhone と同じ Wi-Fi ならサーバーを通さず直接送ります。そうでない場合はこのページで暗号化され中継サーバーを経由し、サーバーには暗号化されたまま残り、iPhone が受け取ると削除されます。画像は送る前に縮小します（幅 1600px）。ファイルは縮小せずそのまま送ります。',
       relay: '（中継: {name}）', browser: 'ブラウザ',
       busyPhone: '別の iPhone が接続しようとしたのでブロックしました（同時に 1 台まで）', busyPad: '別の iPad が接続しようとしたのでブロックしました（同時に 1 台まで）',
       gotPhone: 'iPhone が {n} 件を受け取りました', gotPad: 'iPad が {n} 件を受け取りました',
@@ -359,8 +359,8 @@
       directOff: '<b>サーバー経由</b>でやり取りします（暗号化）。iPhone からはテキストのみ受け取れます。同じ Wi-Fi なら自動で直接つながり、写真も受け取れます。',
       directLog: '同じ Wi-Fi で直接つながりました（サーバーを通しません）',
       toastImg: 'iPhone から写真が届きました', toastTextCopied: 'iPhone からテキストが届き、コピーしました', toastText: 'iPhone からテキストが届きました', toastFile: 'iPhone からファイルが届きました', file: 'ファイル', addFile: '+ ファイル', fileNeedApp: 'ファイルを送るには iPhone の Pinshot を 1.7 以降にアップデートしてください。', fileTooBig: '{name}: ファイルは 3MB まで送れます。', fileNoRelay: 'この接続ではファイルを送れません。iPhone と同じ Wi-Fi で送ってください。',
-      inboxEmpty: 'iPhone の Pinshot の <b>PC接続 &gt; 送る</b>から送ったテキストがここに表示されます。',
-      inboxEmptyPhotos: 'iPhone の Pinshot の <b>PC接続 &gt; 送る</b>から送ったテキストと写真がここに表示されます。',
+      inboxEmpty: 'iPhone の Pinshot の <b>PC接続 &gt; 送る</b>から送ったテキストと、<b>ファイル保管庫</b>から送ったファイル（アプリ 1.7 以降）がここに表示されます。',
+      inboxEmptyPhotos: 'iPhone の Pinshot の <b>PC接続 &gt; 送る</b>から送ったテキストと写真、<b>ファイル保管庫</b>から送ったファイル（アプリ 1.7 以降）がここに表示されます。',
       photo: '写真', chars: '{n}文字', viaDirect: ' · 同じ Wi-Fi で直接', viaServer: ' · サーバー経由',
       copy: 'コピー', copied: 'コピー済み', copyFail: 'コピーできませんでした。テキストを選択してコピーしてください。',
       copyImage: '画像をコピー', copyImageFail: 'このブラウザは画像をコピーできません。［保存］を使ってください。',
@@ -369,8 +369,8 @@
       pasted: '貼り付けた画像', sendFail: '送信できませんでした。インターネット接続を確認してください。',
       sentLog: '{n} 件送信しました', sentAllDirect: '（サーバーなしで直接）', sentSomeDirect: '（うち {n} 件はサーバーなしで直接）',
       unavailable: '利用不可', noCrypto: 'このブラウザでは暗号化を使えません。',
-      docTitle: 'Pinshot PC 連携 — iPhone と PC でテキスト・画像をやり取り', metaDesc: 'ログインなしで PC と iPhone の間でテキストや画像を送受信できる Pinshot の接続ページ。QR を読み取るだけでつながり、内容は暗号化して送られます。',
-      aboutT: 'Pinshot — iPhone のフローティングメモ・画面上にスクショを固定', aboutD: 'キャプチャした画像やメモを小さなウインドウ（ピクチャ・イン・ピクチャ）で他のアプリの上に固定できる iPhone・iPad アプリです。このページでは、ログインなしで PC と iPhone の間でテキストや画像をやり取りできます。', appStore: 'App Store からダウンロード'
+      docTitle: 'Pinshot PC 連携 — iPhone と PC でテキスト・画像・ファイルをやり取り', metaDesc: 'ログインなしで PC と iPhone の間でテキスト・画像・ファイルを送受信できる Pinshot の接続ページ。QR を読み取るだけで接続でき、内容は暗号化して送られます。',
+      aboutT: 'Pinshot — iPhone のフローティングメモ・画面上にスクショを固定', aboutD: 'キャプチャした画像やメモを小さなウインドウ（ピクチャ・イン・ピクチャ）で他のアプリの上に固定できる iPhone・iPad アプリです。このページでは、ログインなしで PC と iPhone の間でテキスト・画像・ファイルをやり取りできます。', appStore: 'App Store からダウンロード'
     },
     zh: {
       title: 'Pinshot 互传', navSend: '互传', navList: '我的列表',
@@ -386,7 +386,7 @@
       send: '发送', sendN: '发送 {n} 项', sending: '正在发送…',
       autoCopy: '<b>收到文字后立即复制</b><br>仅在此窗口位于最前时有效。否则请点［复制］。',
       inboxNote: '收到的内容只保存在此窗口中，关闭窗口后即消失。', again: '重新连接',
-      footer: '可以从 iPhone 向电脑发送文字，在同一 Wi-Fi 下还能接收照片。与 iPhone 在同一 Wi-Fi 时直接发送，不经过服务器。否则内容会在本页加密后经中继服务器传送，服务器上只保留加密内容，iPhone 收到后即删除。图片会在发送前缩小（宽 1600px）。',
+      footer: '可以从 iPhone 向电脑发送文字，在同一 Wi-Fi 下还能接收照片。iPhone App 1.7 或更高版本还可以互传文件（最大 3MB）：从 iPhone 的文件保管箱发到电脑，或从本页面发到 iPhone 的文件保管箱。与 iPhone 在同一 Wi-Fi 时直接发送，不经过服务器。否则内容会在本页加密后经中继服务器传送，服务器上只保留加密内容，iPhone 收到后即删除。图片会在发送前缩小（宽 1600px），文件则按原样发送。',
       relay: '（中继: {name}）', browser: '浏览器',
       busyPhone: '已阻止另一台 iPhone 连接（一次只能连接一台设备）', busyPad: '已阻止另一台 iPad 连接（一次只能连接一台设备）',
       gotPhone: 'iPhone 已取走 {n} 项', gotPad: 'iPad 已取走 {n} 项',
@@ -407,8 +407,8 @@
       directOff: '<b>经服务器</b>收发（加密）。只能从 iPhone 接收文字。在同一 Wi-Fi 时会自动直接连接，也能接收照片。',
       directLog: '已通过同一 Wi-Fi 直接连接（不经服务器）',
       toastImg: '收到来自 iPhone 的照片', toastTextCopied: '收到来自 iPhone 的文字，已复制', toastText: '收到来自 iPhone 的文字', toastFile: '收到来自 iPhone 的文件', file: '文件', addFile: '+ 文件', fileNeedApp: '要发送文件，请将 iPhone 上的 Pinshot 更新到 1.7 或更高版本。', fileTooBig: '{name}：文件最大 3MB。', fileNoRelay: '当前连接无法发送文件。请在与 iPhone 相同的 Wi-Fi 下发送。',
-      inboxEmpty: '在 iPhone 的 Pinshot 中通过 <b>电脑连接 &gt; 发送</b>发送的文字会显示在这里。',
-      inboxEmptyPhotos: '在 iPhone 的 Pinshot 中通过 <b>电脑连接 &gt; 发送</b>发送的文字和照片会显示在这里。',
+      inboxEmpty: '在 iPhone 的 Pinshot 中通过 <b>电脑连接 &gt; 发送</b>发送的文字，以及从<b>文件保管箱</b>发送的文件（App 1.7 或更高版本）会显示在这里。',
+      inboxEmptyPhotos: '在 iPhone 的 Pinshot 中通过 <b>电脑连接 &gt; 发送</b>发送的文字和照片，以及从<b>文件保管箱</b>发送的文件（App 1.7 或更高版本）会显示在这里。',
       photo: '照片', chars: '{n} 字', viaDirect: ' · 同一 Wi-Fi 直连', viaServer: ' · 经服务器',
       copy: '复制', copied: '已复制', copyFail: '无法复制。请选中文字后复制。',
       copyImage: '复制图片', copyImageFail: '此浏览器无法复制图片。请使用［保存］。',
@@ -417,8 +417,8 @@
       pasted: '粘贴的图片', sendFail: '发送失败。请检查网络连接。',
       sentLog: '已发送 {n} 项', sentAllDirect: '（不经服务器直接发送）', sentSomeDirect: '（其中 {n} 项不经服务器直接发送）',
       unavailable: '不可用', noCrypto: '此浏览器无法使用加密功能。',
-      docTitle: 'Pinshot 电脑互传 — iPhone 与电脑互传文字和图片', metaDesc: '无需登录即可在电脑和 iPhone 之间互传文字和图片的 Pinshot 连接页面。扫描二维码即可连接，内容加密传输。',
-      aboutT: 'Pinshot — iPhone 悬浮便签 · 截图固定在屏幕上', aboutD: '把截图或便签以小窗口（画中画）固定在其他 App 上方的 iPhone · iPad 应用。通过本页面，无需登录即可在电脑和 iPhone 之间互传文字和图片。', appStore: '在 App Store 下载'
+      docTitle: 'Pinshot 电脑互传 — iPhone 与电脑互传文字、图片和文件', metaDesc: '无需登录即可在电脑和 iPhone 之间互传文字、图片和文件的 Pinshot 连接页面。扫描二维码即可连接，内容加密传输。',
+      aboutT: 'Pinshot — iPhone 悬浮便签 · 截图固定在屏幕上', aboutD: '把截图或便签以小窗口（画中画）固定在其他 App 上方的 iPhone · iPad 应用。通过本页面，无需登录即可在电脑和 iPhone 之间互传文字、图片和文件。', appStore: '在 App Store 下载'
     }
   };
   var LANG_STORE = 'pinshotLang';
