@@ -633,8 +633,31 @@
     if (relay !== 'f' || !session || !session.connected) return;
     fetch(fbUrl('a'), { method: 'PUT', body: JSON.stringify({ '.sv': 'timestamp' }) }).catch(function () {});
   }
+  // 이 방에 남은 오래된 것 정리 (Firebase 만): 하루 넘게 아무도 받지 않은 메시지와 그 조각을 지운다.
+  // 창을 그냥 닫았거나, 받기 전에 연결이 끝나 남은 것 (앱도 연결할 때 같은 정리를 한다)
+  var OLD_MS = 24 * 60 * 60 * 1000;
+  function sweepOld() {
+    if (relay !== 'f' || !session) return;
+    var mine = session;
+    fetch(fbUrl('m')).then(function (r) { return r.ok ? r.json() : null; }).then(function (all) {
+      if (!all || session !== mine) return;
+      Object.keys(all).forEach(function (k) {
+        var e = all[k];
+        if (!e || typeof e.t !== 'number' || Date.now() - e.t < OLD_MS) return;
+        if (e.f) fetch(fbUrl('f/' + e.f), { method: 'DELETE' }).catch(function () {});
+        fetch(fbUrl('m/' + k), { method: 'DELETE' }).catch(function () {});
+      });
+    }).catch(function () {});
+  }
+  // 1시간 연결은 창을 닫으면 다시 이어 갈 수 없으므로 방을 통째로 지운다 (하루 · 신뢰는 다시 이어 가므로 두고, 위 정리에 맡긴다)
+  // (뒤로 가기로 다시 살아날 수 있게 보관되는 경우 persisted 는 지우지 않는다)
+  window.addEventListener('pagehide', function (e) {
+    if (e.persisted || relay !== 'f' || !session || !session.topic || keep !== '1h') return;
+    try { fetch(FB + 'ps/' + session.topic + '.json', { method: 'DELETE', keepalive: true }); } catch (e) {}
+  });
   function startBeat() {
     if (beatTimer) clearInterval(beatTimer);
+    sweepOld();
     beat();
     beatTimer = setInterval(beat, 30000);
   }
