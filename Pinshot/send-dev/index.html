@@ -237,7 +237,7 @@
       keepTrustT: '이 PC 신뢰', keepTrustD: '끊을 때까지 이어집니다. 내 PC에서만 고르세요. 이 브라우저에 연결이 저장됩니다.',
       waiting: '아이폰과 연결되기를 기다리는 중…', connected: '아이폰과 연결됐습니다',
       tabSend: '아이폰으로 보내기', tabInbox: '아이폰에서 받음',
-      drop: '여기를 누르고 붙여넣기(Ctrl+V)하거나 이미지를 끌어다 놓으세요. 여러 장이면 아래에 하나씩 쌓입니다.',
+      drop: '여기를 누르고 붙여넣기(Ctrl+V)하거나 이미지를 끌어다 놓으세요. 여러 장이면 아래에 하나씩 쌓입니다.', dropFiles: '여기를 누르고 붙여넣기(Ctrl+V)하거나 이미지 · 파일을 끌어다 놓으세요. 보내기 칸 어디에 놓아도 됩니다. 여러 개면 아래에 하나씩 쌓입니다.',
       addMemo: '+ 메모 칸 추가', clear: '모두 비우기', clearAll: '모두 지우기',
       send: '보내기', sendN: '{n}개 보내기', sending: '보내는 중…',
       autoCopy: '<b>글이 오면 바로 복사</b><br>이 창이 앞에 있을 때만 됩니다. 아니면 [복사]를 누르세요.',
@@ -285,7 +285,7 @@
       keepTrustT: 'Trust this PC', keepTrustD: 'Stays connected until you disconnect. Choose this only on your own PC. The connection is saved in this browser.',
       waiting: 'Waiting for your iPhone to connect…', connected: 'Connected to your iPhone',
       tabSend: 'Send to iPhone', tabInbox: 'Received from iPhone',
-      drop: 'Click here and paste (Ctrl+V), or drag images here. Multiple items stack up below.',
+      drop: 'Click here and paste (Ctrl+V), or drag images here. Multiple items stack up below.', dropFiles: 'Click here and paste (Ctrl+V), or drag images or files anywhere in this panel. Multiple items stack up below.',
       addMemo: '+ Add text box', clear: 'Clear All', clearAll: 'Clear All',
       send: 'Send', sendN: 'Send {n}', sending: 'Sending…',
       autoCopy: '<b>Copy text as soon as it arrives</b><br>Works only while this window is in front. Otherwise click [Copy].',
@@ -333,7 +333,7 @@
       keepTrustT: 'この PC を信頼', keepTrustD: '切断するまで続きます。自分の PC でだけ選んでください。このブラウザに接続が保存されます。',
       waiting: 'iPhone の接続を待っています…', connected: 'iPhone と接続しました',
       tabSend: 'iPhone へ送る', tabInbox: 'iPhone から受信',
-      drop: 'ここをクリックして貼り付け（Ctrl+V）するか、画像をドラッグしてください。複数ある場合は下に順に並びます。',
+      drop: 'ここをクリックして貼り付け（Ctrl+V）するか、画像をドラッグしてください。複数ある場合は下に順に並びます。', dropFiles: 'ここをクリックして貼り付け（Ctrl+V）するか、画像・ファイルをこの欄のどこかにドラッグしてください。複数ある場合は下に順に並びます。',
       addMemo: '+ メモ欄を追加', clear: 'すべてクリア', clearAll: 'すべて削除',
       send: '送信', sendN: '{n}件送信', sending: '送信中…',
       autoCopy: '<b>テキストが届いたらすぐコピー</b><br>このウインドウが前面にあるときだけ動作します。そうでなければ［コピー］を押してください。',
@@ -381,7 +381,7 @@
       keepTrustT: '信任此电脑', keepTrustD: '保持到断开为止。请只在自己的电脑上选择。连接会保存在此浏览器中。',
       waiting: '正在等待 iPhone 连接…', connected: '已与 iPhone 连接',
       tabSend: '发送到 iPhone', tabInbox: '从 iPhone 收到',
-      drop: '点击这里粘贴（Ctrl+V），或把图片拖到这里。多个项目会在下方依次排列。',
+      drop: '点击这里粘贴（Ctrl+V），或把图片拖到这里。多个项目会在下方依次排列。', dropFiles: '点击这里粘贴（Ctrl+V），或把图片、文件拖到此栏任意位置。多个项目会在下方依次排列。',
       addMemo: '+ 添加文本框', clear: '全部清空', clearAll: '全部删除',
       send: '发送', sendN: '发送 {n} 项', sending: '正在发送…',
       autoCopy: '<b>收到文字后立即复制</b><br>仅在此窗口位于最前时有效。否则请点［复制］。',
@@ -1053,7 +1053,11 @@
   var queue = [], qseq = 0;
   function emptyMemo() { return { id: ++qseq, kind: 'text', text: '' }; }
   function ready() { return queue.filter(function (q) { return q.kind === 'img' || q.kind === 'file' || q.text.trim(); }); }
-  function drawFiles() { $('addfile').hidden = !(session && session.files); }
+  function drawFiles() {
+    var on = !!(session && session.files);
+    $('addfile').hidden = !on;
+    $('drop').dataset.i18n = on ? 'dropFiles' : 'drop'; $('drop').textContent = t($('drop').dataset.i18n);
+  }
   function sync() {
     var n = ready().length;
     $('send').disabled = sending || !n;
@@ -1223,8 +1227,11 @@
   }
   $('drop').addEventListener('paste', onPaste);
   document.addEventListener('paste', function (e) { if (!$('conn').hidden && e.target === document.body) onPaste(e); });
-  ['dragenter', 'dragover'].forEach(function (n) { $('drop').addEventListener(n, function (e) { e.preventDefault(); $('drop').classList.add('over'); }); });
-  ['dragleave', 'drop'].forEach(function (n) { $('drop').addEventListener(n, function (e) { e.preventDefault(); $('drop').classList.remove('over'); if (n === 'drop') Array.prototype.forEach.call(e.dataTransfer.files, takeAny); }); });
+  // 끌어다 놓기: 보내기 칸 어디에 놓아도 받는다 (칸 밖에 놓아도 브라우저가 파일을 열어 페이지를 떠나지 않게 막는다)
+  ['dragenter', 'dragover'].forEach(function (n) { $('tsend').addEventListener(n, function (e) { e.preventDefault(); $('drop').classList.add('over'); }); });
+  $('tsend').addEventListener('dragleave', function (e) { if (!e.relatedTarget || !$('tsend').contains(e.relatedTarget)) $('drop').classList.remove('over'); });
+  $('tsend').addEventListener('drop', function (e) { $('drop').classList.remove('over'); if (!e.dataTransfer.files.length) return; e.preventDefault(); e.stopPropagation(); $('drop').classList.remove('over'); Array.prototype.forEach.call(e.dataTransfer.files, takeAny); });
+  ['dragover', 'drop'].forEach(function (n) { document.addEventListener(n, function (e) { if (!$('conn').hidden) e.preventDefault(); }); });
   $('addmemo').addEventListener('click', function () {
     queue.push(emptyMemo()); draw(); sync();
     var boxes = $('queue').querySelectorAll('textarea'); if (boxes.length) boxes[boxes.length - 1].focus();
