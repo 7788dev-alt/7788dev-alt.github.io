@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 주고받기</title>
-<meta name="description" content="PC와 아이폰 사이에 글 · 이미지를 로그인 없이 주고받는 Pinshot 연결 페이지. QR만 찍으면 바로 연결되고, 내용은 암호화돼 전달됩니다.">
+<title>Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 · 파일 주고받기</title>
+<meta name="description" content="PC와 아이폰 사이에 글 · 이미지 · 파일을 로그인 없이 주고받는 Pinshot 연결 페이지. QR만 찍으면 바로 연결되고, 내용은 암호화돼 전달됩니다.">
 <meta name="apple-itunes-app" content="app-id=6829664152">
 <link rel="alternate" hreflang="ko" href="https://7788dev-alt.github.io/Pinshot/send/?lang=ko">
 <link rel="alternate" hreflang="en" href="https://7788dev-alt.github.io/Pinshot/send/?lang=en">
@@ -15,8 +15,8 @@
 <link rel="alternate" hreflang="x-default" href="https://7788dev-alt.github.io/Pinshot/send/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pinshot">
-<meta property="og:title" content="Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 주고받기">
-<meta property="og:description" content="QR만 찍으면 로그인 없이 PC와 아이폰이 글 · 이미지를 주고받습니다.">
+<meta property="og:title" content="Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 · 파일 주고받기">
+<meta property="og:description" content="QR만 찍으면 로그인 없이 PC와 아이폰이 글 · 이미지 · 파일을 주고받습니다.">
 <meta property="og:url" content="https://7788dev-alt.github.io/Pinshot/send/">
 <meta property="og:image" content="https://7788dev-alt.github.io/Pinshot/send/apple-touch-icon.png">
 <style>
@@ -73,6 +73,8 @@
   .inbox { display: flex; flex-direction: column; gap: 10px; }
   .in { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; gap: 12px; align-items: flex-start; transition: background .6s, border-color .6s; }
   .in.fresh { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); }
+  .in .fileic { width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--bg); color: var(--accent, currentColor); }
+  .in .fileic svg { width: 28px; height: 28px; }
   .in img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; flex: none; cursor: zoom-in; background: var(--bg); }
   .in .body { flex: 1; min-width: 0; }
   .in .txt { white-space: pre-wrap; word-break: break-word; font-size: 15px; max-height: 9.3em; overflow: auto; }
@@ -108,6 +110,19 @@
   .about b { font-size: 15px; }
   .about .store { align-self: flex-start; font-size: 14px; font-weight: 600; text-decoration: none; color: #fff; background: #000; border-radius: 10px; padding: 8px 16px; }
   @media (prefers-color-scheme: dark) { .about .store { background: #fff; color: #000; } }
+  .qi .fileic { width: 72px; height: 54px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: var(--bg); color: var(--accent); }
+  .qi .fileic svg { width: 26px; height: 26px; }
+  .pane-h { display: none; font-size: 15px; margin: 0; color: var(--ink2); }
+  .waitgrid { display: flex; flex-direction: column; gap: 14px; }
+  /* PC 처럼 넓은 화면: 보내기 · 받음을 탭 대신 나란히, 연결 전 화면은 QR 과 유지 방식을 나란히 */
+  @media (min-width: 1000px) {
+    main { max-width: 1120px; }
+    .waitgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    #ptabs { display: none; }
+    .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .panes > [hidden] { display: flex !important; }
+    .pane-h { display: block; }
+  }
   .pen canvas { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; touch-action: none; cursor: crosshair; background: #fff; }
 </style>
 </head>
@@ -125,6 +140,7 @@
   <section id="wait">
     <div style="display:flex;flex-direction:column;gap:14px">
       <p data-i18n-html="intro">아이폰 카메라로 QR을 비추거나, Pinshot의 + &gt; <b>PC에서 받기</b>에 아래 코드를 입력하세요.</p>
+      <div class="waitgrid">
       <div class="pair">
         <div id="qr" aria-label="연결 QR" data-i18n-aria="qrAria"></div>
         <div>
@@ -139,6 +155,7 @@
         <label data-k="day"><input type="radio" name="keep" value="day"><span><b data-i18n="keepDayT">오늘 하루</b><small data-i18n="keepDayD">24시간 유지합니다. 창을 닫았다 열어도 QR 없이 이어집니다.</small></span></label>
         <label data-k="trust"><input type="radio" name="keep" value="trust"><span><b data-i18n="keepTrustT">이 PC 신뢰</b><small data-i18n="keepTrustD">끊을 때까지 이어집니다. 내 PC에서만 고르세요. 이 브라우저에 연결이 저장됩니다.</small></span></label>
       </div>
+      </div>
       <div class="status"><span class="dot"></span><span data-i18n="waiting">아이폰과 연결되기를 기다리는 중…</span></div>
     </div>
   </section>
@@ -152,22 +169,26 @@
         <button type="button" data-tab="send" class="on" role="tab" data-i18n="tabSend">아이폰으로 보내기</button>
         <button type="button" data-tab="inbox" role="tab"><span data-i18n="tabInbox">아이폰에서 받음</span><span class="badge" id="inbadge" hidden></span></button>
       </div>
+      <div class="panes">
       <div id="tsend" style="display:flex;flex-direction:column;gap:12px">
+        <h2 class="pane-h" data-i18n="tabSend">아이폰으로 보내기</h2>
         <div class="drop" id="drop" tabindex="0" data-i18n="drop">여기를 누르고 붙여넣기(Ctrl+V)하거나 이미지를 끌어다 놓으세요. 여러 장이면 아래에 하나씩 쌓입니다.</div>
         <div class="queue" id="queue"></div>
-        <div><button class="plain" id="addmemo" type="button" data-i18n="addMemo">+ 메모 칸 추가</button></div>
+        <div class="row" style="justify-content:flex-start;gap:20px"><button class="plain" id="addmemo" type="button" data-i18n="addMemo">+ 메모 칸 추가</button><button class="plain" id="addfile" type="button" data-i18n="addFile" hidden>+ 파일</button><input type="file" id="filepick" multiple hidden></div>
         <div class="row">
           <button class="plain" id="clear" type="button" data-i18n="clear">모두 비우기</button>
           <button id="send" type="button" disabled>보내기</button>
         </div>
       </div>
       <div id="tinbox" style="display:flex;flex-direction:column;gap:12px" hidden>
+        <h2 class="pane-h" data-i18n="tabInbox">아이폰에서 받음</h2>
         <label class="auto"><input type="checkbox" id="autocopy" checked><span data-i18n-html="autoCopy"><b>글이 오면 바로 복사</b><br>이 창이 앞에 있을 때만 됩니다. 아니면 [복사]를 누르세요.</span></label>
         <div class="inbox" id="inbox"></div>
         <div class="row" id="inboxfoot" hidden>
           <span class="label" data-i18n="inboxNote">받은 것은 이 창에만 있고, 창을 닫으면 사라집니다.</span>
           <button class="plain" id="inclear" type="button" data-i18n="clearAll">모두 지우기</button>
         </div>
+      </div>
       </div>
       <div><button class="plain stop" id="stop" type="button">연결 끝내기</button></div>
       <div class="err" id="err" hidden></div>
@@ -215,12 +236,12 @@
       keepTrustT: '이 PC 신뢰', keepTrustD: '끊을 때까지 이어집니다. 내 PC에서만 고르세요. 이 브라우저에 연결이 저장됩니다.',
       waiting: '아이폰과 연결되기를 기다리는 중…', connected: '아이폰과 연결됐습니다',
       tabSend: '아이폰으로 보내기', tabInbox: '아이폰에서 받음',
-      drop: '여기를 누르고 붙여넣기(Ctrl+V)하거나 이미지를 끌어다 놓으세요. 여러 장이면 아래에 하나씩 쌓입니다.',
+      drop: '여기를 누르고 붙여넣기(Ctrl+V)하거나 이미지를 끌어다 놓으세요. 여러 장이면 아래에 하나씩 쌓입니다.', dropFiles: '여기를 누르고 붙여넣기(Ctrl+V)하거나 이미지 · 파일을 끌어다 놓으세요. 보내기 칸 어디에 놓아도 됩니다. 여러 개면 아래에 하나씩 쌓입니다.',
       addMemo: '+ 메모 칸 추가', clear: '모두 비우기', clearAll: '모두 지우기',
       send: '보내기', sendN: '{n}개 보내기', sending: '보내는 중…',
       autoCopy: '<b>글이 오면 바로 복사</b><br>이 창이 앞에 있을 때만 됩니다. 아니면 [복사]를 누르세요.',
       inboxNote: '받은 것은 이 창에만 있고, 창을 닫으면 사라집니다.', again: '새로 연결',
-      footer: '아이폰에서 PC로는 글을 보낼 수 있고, 같은 와이파이면 사진도 받습니다. 아이폰과 같은 와이파이면 서버를 거치지 않고 바로 보냅니다. 아니면 이 페이지에서 암호화돼 중계 서버를 거쳐 가고, 서버에는 암호화된 채로만 남았다가 아이폰이 받으면 지워집니다. 이미지는 보내기 전에 줄여서 보냅니다 (가로 1600px).',
+      footer: '아이폰에서 PC로는 글을 보낼 수 있고, 같은 와이파이면 사진도 받습니다. 아이폰 앱 1.7 이상이면 파일(3MB까지)도 주고받습니다: 아이폰의 파일 보관함에서 PC로, 이 페이지에서 아이폰의 파일 보관함으로. 아이폰과 같은 와이파이면 서버를 거치지 않고 바로 보냅니다. 아니면 이 페이지에서 암호화돼 중계 서버를 거쳐 가고, 서버에는 암호화된 채로만 남았다가 아이폰이 받으면 지워집니다. 이미지는 보내기 전에 줄여서 보냅니다 (가로 1600px). 파일은 줄이지 않고 그대로 보냅니다.',
       relay: '(중계: {name})', browser: '브라우저',
       busyPhone: '다른 아이폰이 연결하려 해서 막았습니다 (한 번에 한 기기만)', busyPad: '다른 아이패드가 연결하려 해서 막았습니다 (한 번에 한 기기만)',
       gotPhone: '아이폰이 {n}개를 가져갔습니다', gotPad: '아이패드가 {n}개를 가져갔습니다',
@@ -240,9 +261,9 @@
       directTrying: '같은 와이파이인지 확인하는 중… (안 되면 서버를 거쳐 보냅니다)',
       directOff: '<b>서버를 거쳐</b> 주고받습니다 (암호화). 아이폰에서는 글만 받습니다. 같은 와이파이면 자동으로 바로 연결되고 사진도 받습니다.',
       directLog: '같은 와이파이로 바로 연결됐습니다 (서버를 거치지 않음)',
-      toastImg: '아이폰에서 사진이 왔습니다', toastTextCopied: '아이폰에서 글이 와서 복사했습니다', toastText: '아이폰에서 글이 왔습니다',
-      inboxEmpty: '아이폰 Pinshot의 <b>PC 연결 &gt; 보내기</b>에서 보낸 글이 여기에 나옵니다.',
-      inboxEmptyPhotos: '아이폰 Pinshot의 <b>PC 연결 &gt; 보내기</b>에서 보낸 글과 사진이 여기에 나옵니다.',
+      toastImg: '아이폰에서 사진이 왔습니다', toastTextCopied: '아이폰에서 글이 와서 복사했습니다', toastText: '아이폰에서 글이 왔습니다', toastFile: '아이폰에서 파일이 왔습니다', file: '파일', addFile: '+ 파일', fileNeedApp: '파일을 보내려면 아이폰 Pinshot을 1.7 이상으로 업데이트하세요.', fileTooBig: '{name}: 파일은 3MB까지 보낼 수 있습니다.', fileNoRelay: '지금 연결로는 파일을 보낼 수 없습니다. 아이폰과 같은 와이파이에서 보내세요.',
+      inboxEmpty: '아이폰 Pinshot의 <b>PC 연결 &gt; 보내기</b>에서 보낸 글, <b>파일 보관함</b>에서 보낸 파일(앱 1.7 이상)이 여기에 나옵니다.',
+      inboxEmptyPhotos: '아이폰 Pinshot의 <b>PC 연결 &gt; 보내기</b>에서 보낸 글과 사진, <b>파일 보관함</b>에서 보낸 파일(앱 1.7 이상)이 여기에 나옵니다.',
       photo: '사진', chars: '{n}자', viaDirect: ' · 같은 와이파이로 바로', viaServer: ' · 서버 거침',
       copy: '복사', copied: '복사됨', copyFail: '복사하지 못했습니다. 글을 끌어 골라 복사하세요.',
       copyImage: '이미지 복사', copyImageFail: '이 브라우저는 이미지 복사를 못 합니다. [저장]을 쓰세요.',
@@ -251,8 +272,8 @@
       pasted: '붙여넣은 이미지', sendFail: '보내지 못했습니다. 인터넷 연결을 확인하세요.',
       sentLog: '{n}개를 보냈습니다', sentAllDirect: ' (서버 없이 바로)', sentSomeDirect: ' ({n}개는 서버 없이 바로)',
       unavailable: '사용 불가', noCrypto: '이 브라우저에서는 암호화를 쓸 수 없습니다.',
-      docTitle: 'Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 주고받기', metaDesc: 'PC와 아이폰 사이에 글 · 이미지를 로그인 없이 주고받는 Pinshot 연결 페이지. QR만 찍으면 바로 연결되고, 내용은 암호화돼 전달됩니다.',
-      aboutT: 'Pinshot — 아이폰 플로팅 메모 · 화면 위 캡쳐 고정', aboutD: '캡쳐한 이미지나 메모를 작은 창(화면 속 화면)으로 띄워 다른 앱 위에 고정해 두는 아이폰 · 아이패드 앱입니다. 이 페이지로 로그인 없이 PC와 아이폰이 글 · 이미지를 주고받습니다.', appStore: 'App Store에서 받기'
+      docTitle: 'Pinshot PC 연결 — 아이폰과 PC 글 · 이미지 · 파일 주고받기', metaDesc: 'PC와 아이폰 사이에 글 · 이미지 · 파일을 로그인 없이 주고받는 Pinshot 연결 페이지. QR만 찍으면 바로 연결되고, 내용은 암호화돼 전달됩니다.',
+      aboutT: 'Pinshot — 아이폰 플로팅 메모 · 화면 위 캡쳐 고정', aboutD: '캡쳐한 이미지나 메모를 작은 창(화면 속 화면)으로 띄워 다른 앱 위에 고정해 두는 아이폰 · 아이패드 앱입니다. 이 페이지로 로그인 없이 PC와 아이폰이 글 · 이미지 · 파일을 주고받습니다.', appStore: 'App Store에서 받기'
     },
     en: {
       title: 'Pinshot: Send & Receive', navSend: 'Send & Receive', navList: 'My List',
@@ -263,12 +284,12 @@
       keepTrustT: 'Trust this PC', keepTrustD: 'Stays connected until you disconnect. Choose this only on your own PC. The connection is saved in this browser.',
       waiting: 'Waiting for your iPhone to connect…', connected: 'Connected to your iPhone',
       tabSend: 'Send to iPhone', tabInbox: 'Received from iPhone',
-      drop: 'Click here and paste (Ctrl+V), or drag images here. Multiple items stack up below.',
+      drop: 'Click here and paste (Ctrl+V), or drag images here. Multiple items stack up below.', dropFiles: 'Click here and paste (Ctrl+V), or drag images or files anywhere in this panel. Multiple items stack up below.',
       addMemo: '+ Add text box', clear: 'Clear All', clearAll: 'Clear All',
       send: 'Send', sendN: 'Send {n}', sending: 'Sending…',
       autoCopy: '<b>Copy text as soon as it arrives</b><br>Works only while this window is in front. Otherwise click [Copy].',
       inboxNote: 'Received items exist only in this window and disappear when you close it.', again: 'New Connection',
-      footer: 'You can send text from iPhone to PC, and photos too on the same Wi-Fi. On the same Wi-Fi as your iPhone, items go directly without a server. Otherwise they’re encrypted in this page and pass through a relay server, where they stay encrypted and are deleted once your iPhone receives them. Images are resized before sending (1600 px wide).',
+      footer: 'You can send text from iPhone to PC, and photos too on the same Wi-Fi. With the iPhone app 1.7 or later you can also exchange files (up to 3MB): from the File Vault on your iPhone to PC, and from this page into the File Vault on your iPhone. On the same Wi-Fi as your iPhone, items go directly without a server. Otherwise they’re encrypted in this page and pass through a relay server, where they stay encrypted and are deleted once your iPhone receives them. Images are resized before sending (1600 px wide); files are sent as they are.',
       relay: '(relay: {name})', browser: 'Browser',
       busyPhone: 'Blocked another iPhone from connecting (one device at a time)', busyPad: 'Blocked another iPad from connecting (one device at a time)',
       gotPhone: 'iPhone took {n} item(s)', gotPad: 'iPad took {n} item(s)',
@@ -288,9 +309,9 @@
       directTrying: 'Checking for the same Wi-Fi… (falls back to the server if not)',
       directOff: '<b>Via server</b> (encrypted). Only text can be received from the iPhone. On the same Wi-Fi it connects directly and photos work too.',
       directLog: 'Connected directly over the same Wi-Fi (no server)',
-      toastImg: 'A photo arrived from your iPhone', toastTextCopied: 'Text arrived from your iPhone and was copied', toastText: 'Text arrived from your iPhone',
-      inboxEmpty: 'Text sent from <b>PC Connection &gt; Send</b> in Pinshot on your iPhone appears here.',
-      inboxEmptyPhotos: 'Text and photos sent from <b>PC Connection &gt; Send</b> in Pinshot on your iPhone appear here.',
+      toastImg: 'A photo arrived from your iPhone', toastTextCopied: 'Text arrived from your iPhone and was copied', toastText: 'Text arrived from your iPhone', toastFile: 'A file arrived from your iPhone', file: 'File', addFile: '+ File', fileNeedApp: 'Update Pinshot on your iPhone to 1.7 or later to send files.', fileTooBig: '{name}: files can be up to 3MB.', fileNoRelay: "Files can't be sent over this connection. Send them on the same Wi-Fi as your iPhone.",
+      inboxEmpty: 'Text sent from <b>PC Connection &gt; Send</b> and files sent from the <b>File Vault</b> (app 1.7 or later) in Pinshot on your iPhone appear here.',
+      inboxEmptyPhotos: 'Text and photos sent from <b>PC Connection &gt; Send</b> and files sent from the <b>File Vault</b> (app 1.7 or later) in Pinshot on your iPhone appear here.',
       photo: 'Photo', chars: '{n} chars', viaDirect: ' · direct over Wi-Fi', viaServer: ' · via server',
       copy: 'Copy', copied: 'Copied', copyFail: 'Couldn’t copy. Select the text and copy it.',
       copyImage: 'Copy Image', copyImageFail: 'This browser can’t copy images. Use [Save].',
@@ -299,8 +320,8 @@
       pasted: 'Pasted image', sendFail: 'Couldn’t send. Check your internet connection.',
       sentLog: 'Sent {n}', sentAllDirect: ' (direct, no server)', sentSomeDirect: ' ({n} direct, no server)',
       unavailable: 'Unavailable', noCrypto: 'Encryption isn’t available in this browser.',
-      docTitle: 'Pinshot for PC — Send text & images between iPhone and PC', metaDesc: 'Send text and images between your PC and iPhone without signing in. Scan a QR code with Pinshot to connect; everything is encrypted in transit.',
-      aboutT: 'Pinshot — Floating notes & pinned screenshots for iPhone', aboutD: 'An iPhone and iPad app that pins screenshots and notes in a small floating window (Picture in Picture) on top of other apps. Use this page to send text and images between your PC and iPhone, no sign-in needed.', appStore: 'Download on the App Store'
+      docTitle: 'Pinshot for PC — Send text, images & files between iPhone and PC', metaDesc: 'Send text, images and files between your PC and iPhone without signing in. Scan a QR code with Pinshot to connect; everything is encrypted in transit.',
+      aboutT: 'Pinshot — Floating notes & pinned screenshots for iPhone', aboutD: 'An iPhone and iPad app that pins screenshots and notes in a small floating window (Picture in Picture) on top of other apps. Use this page to send text, images and files between your PC and iPhone, no sign-in needed.', appStore: 'Download on the App Store'
     },
     ja: {
       title: 'Pinshot 送受信', navSend: '送受信', navList: 'マイリスト',
@@ -311,12 +332,12 @@
       keepTrustT: 'この PC を信頼', keepTrustD: '切断するまで続きます。自分の PC でだけ選んでください。このブラウザに接続が保存されます。',
       waiting: 'iPhone の接続を待っています…', connected: 'iPhone と接続しました',
       tabSend: 'iPhone へ送る', tabInbox: 'iPhone から受信',
-      drop: 'ここをクリックして貼り付け（Ctrl+V）するか、画像をドラッグしてください。複数ある場合は下に順に並びます。',
+      drop: 'ここをクリックして貼り付け（Ctrl+V）するか、画像をドラッグしてください。複数ある場合は下に順に並びます。', dropFiles: 'ここをクリックして貼り付け（Ctrl+V）するか、画像・ファイルをこの欄のどこかにドラッグしてください。複数ある場合は下に順に並びます。',
       addMemo: '+ メモ欄を追加', clear: 'すべてクリア', clearAll: 'すべて削除',
       send: '送信', sendN: '{n}件送信', sending: '送信中…',
       autoCopy: '<b>テキストが届いたらすぐコピー</b><br>このウインドウが前面にあるときだけ動作します。そうでなければ［コピー］を押してください。',
       inboxNote: '受け取ったものはこのウインドウにだけあり、閉じると消えます。', again: '新しく接続',
-      footer: 'iPhone から PC へテキストを送れます。同じ Wi-Fi なら写真も受け取れます。iPhone と同じ Wi-Fi ならサーバーを通さず直接送ります。そうでない場合はこのページで暗号化され中継サーバーを経由し、サーバーには暗号化されたまま残り、iPhone が受け取ると削除されます。画像は送る前に縮小します（横 1600px）。',
+      footer: 'iPhone から PC へテキストを送れます。同じ Wi-Fi なら写真も受け取れます。iPhone アプリ 1.7 以降ならファイル（3MB まで）もやり取りできます：iPhone のファイル保管庫から PC へ、このページから iPhone のファイル保管庫へ。iPhone と同じ Wi-Fi ならサーバーを通さず直接送ります。そうでない場合はこのページで暗号化され中継サーバーを経由し、サーバーには暗号化されたまま残り、iPhone が受け取ると削除されます。画像は送る前に縮小します（幅 1600px）。ファイルは縮小せずそのまま送ります。',
       relay: '（中継: {name}）', browser: 'ブラウザ',
       busyPhone: '別の iPhone が接続しようとしたのでブロックしました（同時に 1 台まで）', busyPad: '別の iPad が接続しようとしたのでブロックしました（同時に 1 台まで）',
       gotPhone: 'iPhone が {n} 件を受け取りました', gotPad: 'iPad が {n} 件を受け取りました',
@@ -336,9 +357,9 @@
       directTrying: '同じ Wi-Fi か確認しています…（だめならサーバー経由で送ります）',
       directOff: '<b>サーバー経由</b>でやり取りします（暗号化）。iPhone からはテキストのみ受け取れます。同じ Wi-Fi なら自動で直接つながり、写真も受け取れます。',
       directLog: '同じ Wi-Fi で直接つながりました（サーバーを通しません）',
-      toastImg: 'iPhone から写真が届きました', toastTextCopied: 'iPhone からテキストが届き、コピーしました', toastText: 'iPhone からテキストが届きました',
-      inboxEmpty: 'iPhone の Pinshot の <b>PC接続 &gt; 送る</b>から送ったテキストがここに表示されます。',
-      inboxEmptyPhotos: 'iPhone の Pinshot の <b>PC接続 &gt; 送る</b>から送ったテキストと写真がここに表示されます。',
+      toastImg: 'iPhone から写真が届きました', toastTextCopied: 'iPhone からテキストが届き、コピーしました', toastText: 'iPhone からテキストが届きました', toastFile: 'iPhone からファイルが届きました', file: 'ファイル', addFile: '+ ファイル', fileNeedApp: 'ファイルを送るには iPhone の Pinshot を 1.7 以降にアップデートしてください。', fileTooBig: '{name}: ファイルは 3MB まで送れます。', fileNoRelay: 'この接続ではファイルを送れません。iPhone と同じ Wi-Fi で送ってください。',
+      inboxEmpty: 'iPhone の Pinshot の <b>PC接続 &gt; 送る</b>から送ったテキストと、<b>ファイル保管庫</b>から送ったファイル（アプリ 1.7 以降）がここに表示されます。',
+      inboxEmptyPhotos: 'iPhone の Pinshot の <b>PC接続 &gt; 送る</b>から送ったテキストと写真、<b>ファイル保管庫</b>から送ったファイル（アプリ 1.7 以降）がここに表示されます。',
       photo: '写真', chars: '{n}文字', viaDirect: ' · 同じ Wi-Fi で直接', viaServer: ' · サーバー経由',
       copy: 'コピー', copied: 'コピー済み', copyFail: 'コピーできませんでした。テキストを選択してコピーしてください。',
       copyImage: '画像をコピー', copyImageFail: 'このブラウザは画像をコピーできません。［保存］を使ってください。',
@@ -347,8 +368,8 @@
       pasted: '貼り付けた画像', sendFail: '送信できませんでした。インターネット接続を確認してください。',
       sentLog: '{n} 件送信しました', sentAllDirect: '（サーバーなしで直接）', sentSomeDirect: '（うち {n} 件はサーバーなしで直接）',
       unavailable: '利用不可', noCrypto: 'このブラウザでは暗号化を使えません。',
-      docTitle: 'Pinshot PC 連携 — iPhone と PC でテキスト・画像をやり取り', metaDesc: 'ログインなしで PC と iPhone の間でテキストや画像を送受信できる Pinshot の接続ページ。QR を読み取るだけでつながり、内容は暗号化して送られます。',
-      aboutT: 'Pinshot — iPhone のフローティングメモ・画面上にスクショを固定', aboutD: 'キャプチャした画像やメモを小さなウインドウ（ピクチャ・イン・ピクチャ）で他のアプリの上に固定できる iPhone・iPad アプリです。このページでは、ログインなしで PC と iPhone の間でテキストや画像をやり取りできます。', appStore: 'App Store からダウンロード'
+      docTitle: 'Pinshot PC 連携 — iPhone と PC でテキスト・画像・ファイルをやり取り', metaDesc: 'ログインなしで PC と iPhone の間でテキスト・画像・ファイルを送受信できる Pinshot の接続ページ。QR を読み取るだけで接続でき、内容は暗号化して送られます。',
+      aboutT: 'Pinshot — iPhone のフローティングメモ・画面上にスクショを固定', aboutD: 'キャプチャした画像やメモを小さなウインドウ（ピクチャ・イン・ピクチャ）で他のアプリの上に固定できる iPhone・iPad アプリです。このページでは、ログインなしで PC と iPhone の間でテキスト・画像・ファイルをやり取りできます。', appStore: 'App Store からダウンロード'
     },
     zh: {
       title: 'Pinshot 互传', navSend: '互传', navList: '我的列表',
@@ -359,12 +380,12 @@
       keepTrustT: '信任此电脑', keepTrustD: '保持到断开为止。请只在自己的电脑上选择。连接会保存在此浏览器中。',
       waiting: '正在等待 iPhone 连接…', connected: '已与 iPhone 连接',
       tabSend: '发送到 iPhone', tabInbox: '从 iPhone 收到',
-      drop: '点击这里粘贴（Ctrl+V），或把图片拖到这里。多个项目会在下方依次排列。',
+      drop: '点击这里粘贴（Ctrl+V），或把图片拖到这里。多个项目会在下方依次排列。', dropFiles: '点击这里粘贴（Ctrl+V），或把图片、文件拖到此栏任意位置。多个项目会在下方依次排列。',
       addMemo: '+ 添加文本框', clear: '全部清空', clearAll: '全部删除',
       send: '发送', sendN: '发送 {n} 项', sending: '正在发送…',
       autoCopy: '<b>收到文字后立即复制</b><br>仅在此窗口位于最前时有效。否则请点［复制］。',
       inboxNote: '收到的内容只保存在此窗口中，关闭窗口后即消失。', again: '重新连接',
-      footer: '可以从 iPhone 向电脑发送文字，在同一 Wi-Fi 下还能接收照片。与 iPhone 在同一 Wi-Fi 时直接发送，不经过服务器。否则内容会在本页加密后经中继服务器传送，服务器上只保留加密内容，iPhone 收到后即删除。图片会在发送前缩小（宽 1600px）。',
+      footer: '可以从 iPhone 向电脑发送文字，在同一 Wi-Fi 下还能接收照片。iPhone App 1.7 或更高版本还可以互传文件（最大 3MB）：从 iPhone 的文件保管箱发到电脑，或从本页面发到 iPhone 的文件保管箱。与 iPhone 在同一 Wi-Fi 时直接发送，不经过服务器。否则内容会在本页加密后经中继服务器传送，服务器上只保留加密内容，iPhone 收到后即删除。图片会在发送前缩小（宽 1600px），文件则按原样发送。',
       relay: '（中继: {name}）', browser: '浏览器',
       busyPhone: '已阻止另一台 iPhone 连接（一次只能连接一台设备）', busyPad: '已阻止另一台 iPad 连接（一次只能连接一台设备）',
       gotPhone: 'iPhone 已取走 {n} 项', gotPad: 'iPad 已取走 {n} 项',
@@ -384,9 +405,9 @@
       directTrying: '正在确认是否在同一 Wi-Fi…（不行则经服务器发送）',
       directOff: '<b>经服务器</b>收发（加密）。只能从 iPhone 接收文字。在同一 Wi-Fi 时会自动直接连接，也能接收照片。',
       directLog: '已通过同一 Wi-Fi 直接连接（不经服务器）',
-      toastImg: '收到来自 iPhone 的照片', toastTextCopied: '收到来自 iPhone 的文字，已复制', toastText: '收到来自 iPhone 的文字',
-      inboxEmpty: '在 iPhone 的 Pinshot 中通过 <b>电脑连接 &gt; 发送</b>发送的文字会显示在这里。',
-      inboxEmptyPhotos: '在 iPhone 的 Pinshot 中通过 <b>电脑连接 &gt; 发送</b>发送的文字和照片会显示在这里。',
+      toastImg: '收到来自 iPhone 的照片', toastTextCopied: '收到来自 iPhone 的文字，已复制', toastText: '收到来自 iPhone 的文字', toastFile: '收到来自 iPhone 的文件', file: '文件', addFile: '+ 文件', fileNeedApp: '要发送文件，请将 iPhone 上的 Pinshot 更新到 1.7 或更高版本。', fileTooBig: '{name}：文件最大 3MB。', fileNoRelay: '当前连接无法发送文件。请在与 iPhone 相同的 Wi-Fi 下发送。',
+      inboxEmpty: '在 iPhone 的 Pinshot 中通过 <b>电脑连接 &gt; 发送</b>发送的文字，以及从<b>文件保管箱</b>发送的文件（App 1.7 或更高版本）会显示在这里。',
+      inboxEmptyPhotos: '在 iPhone 的 Pinshot 中通过 <b>电脑连接 &gt; 发送</b>发送的文字和照片，以及从<b>文件保管箱</b>发送的文件（App 1.7 或更高版本）会显示在这里。',
       photo: '照片', chars: '{n} 字', viaDirect: ' · 同一 Wi-Fi 直连', viaServer: ' · 经服务器',
       copy: '复制', copied: '已复制', copyFail: '无法复制。请选中文字后复制。',
       copyImage: '复制图片', copyImageFail: '此浏览器无法复制图片。请使用［保存］。',
@@ -395,8 +416,8 @@
       pasted: '粘贴的图片', sendFail: '发送失败。请检查网络连接。',
       sentLog: '已发送 {n} 项', sentAllDirect: '（不经服务器直接发送）', sentSomeDirect: '（其中 {n} 项不经服务器直接发送）',
       unavailable: '不可用', noCrypto: '此浏览器无法使用加密功能。',
-      docTitle: 'Pinshot 电脑互传 — iPhone 与电脑互传文字和图片', metaDesc: '无需登录即可在电脑和 iPhone 之间互传文字和图片的 Pinshot 连接页面。扫描二维码即可连接，内容加密传输。',
-      aboutT: 'Pinshot — iPhone 悬浮便签 · 截图固定在屏幕上', aboutD: '把截图或便签以小窗口（画中画）固定在其他 App 上方的 iPhone · iPad 应用。通过本页面，无需登录即可在电脑和 iPhone 之间互传文字和图片。', appStore: '在 App Store 下载'
+      docTitle: 'Pinshot 电脑互传 — iPhone 与电脑互传文字、图片和文件', metaDesc: '无需登录即可在电脑和 iPhone 之间互传文字、图片和文件的 Pinshot 连接页面。扫描二维码即可连接，内容加密传输。',
+      aboutT: 'Pinshot — iPhone 悬浮便签 · 截图固定在屏幕上', aboutD: '把截图或便签以小窗口（画中画）固定在其他 App 上方的 iPhone · iPad 应用。通过本页面，无需登录即可在电脑和 iPhone 之间互传文字、图片和文件。', appStore: '在 App Store 下载'
     }
   };
   var LANG_STORE = 'pinshotLang';
@@ -451,6 +472,8 @@
   // 고를 수 있는 원본 크기 / 줄인 뒤 보낼 수 있는 크기 (앱 PCReceive.swift 의 maxRelayChunks 와 맞춘다)
   var MAX_IMAGE = 20 * 1024 * 1024;
   var MAX_SEND = 5 * 1024 * 1024;
+  // PC → 아이폰 파일: 앱의 파일 보관함 한도와 같다 (앱 1.7~, 앱이 files 를 알려 와야 보인다)
+  var MAX_FILE = 3000000;
   // 이미지는 보내기 전에 가로 1600px 로 줄인다 (앱도 저장할 때 1600px 로 줄인다). 화소가 너무 많으면 줄이지 않고 원본 그대로.
   var MAX_W = 1600, MAX_AREA = 16000000;
 
@@ -569,7 +592,7 @@
       // 아이폰 앱이 열려 있으면 바로 연결을 시도한다
       setTimeout(function () { rtcOffer(); }, 2500);
       seenKeys = {}; lastId = 'all'; lastActive = Date.now();
-      drawKeep(); show('conn'); drawDirect();
+      drawKeep(); show('conn'); drawDirect(); drawFiles();
       listen();
       startBeat();
       idleTimer = setInterval(checkIdle, 30000);
@@ -609,8 +632,31 @@
     if (relay !== 'f' || !session || !session.connected) return;
     fetch(fbUrl('a'), { method: 'PUT', body: JSON.stringify({ '.sv': 'timestamp' }) }).catch(function () {});
   }
+  // 이 방에 남은 오래된 것 정리 (Firebase 만): 하루 넘게 아무도 받지 않은 메시지와 그 조각을 지운다.
+  // 창을 그냥 닫았거나, 받기 전에 연결이 끝나 남은 것 (앱도 연결할 때 같은 정리를 한다)
+  var OLD_MS = 24 * 60 * 60 * 1000;
+  function sweepOld() {
+    if (relay !== 'f' || !session) return;
+    var mine = session;
+    fetch(fbUrl('m')).then(function (r) { return r.ok ? r.json() : null; }).then(function (all) {
+      if (!all || session !== mine) return;
+      Object.keys(all).forEach(function (k) {
+        var e = all[k];
+        if (!e || typeof e.t !== 'number' || Date.now() - e.t < OLD_MS) return;
+        if (e.f) fetch(fbUrl('f/' + e.f), { method: 'DELETE' }).catch(function () {});
+        fetch(fbUrl('m/' + k), { method: 'DELETE' }).catch(function () {});
+      });
+    }).catch(function () {});
+  }
+  // 1시간 연결은 창을 닫으면 다시 이어 갈 수 없으므로 방을 통째로 지운다 (하루 · 신뢰는 다시 이어 가므로 두고, 위 정리에 맡긴다)
+  // (뒤로 가기로 다시 살아날 수 있게 보관되는 경우 persisted 는 지우지 않는다)
+  window.addEventListener('pagehide', function (e) {
+    if (e.persisted || relay !== 'f' || !session || !session.topic || keep !== '1h') return;
+    try { fetch(FB + 'ps/' + session.topic + '.json', { method: 'DELETE', keepalive: true }); } catch (e) {}
+  });
   function startBeat() {
     if (beatTimer) clearInterval(beatTimer);
+    sweepOld();
     beat();
     beatTimer = setInterval(beat, 30000);
   }
@@ -675,7 +721,7 @@
         entries.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; }).forEach(function (x) {
           if (seenKeys[x[0]] || !x[1] || !x[1].m) return;
           seenKeys[x[0]] = 1;
-          inbound = inbound.then(function () { return handle(mine, { message: x[1].m, key: x[0] }); });
+          inbound = inbound.then(function () { return handle(mine, { message: x[1].m, key: x[0], f: x[1].f, n: x[1].n }); });
         });
       };
       stream.addEventListener('put', onData);
@@ -706,6 +752,8 @@
     var meta; try { meta = JSON.parse(new TextDecoder().decode(await open(unb64(m.message)))); } catch (e) { return; }
     if (meta.from !== 'phone' || session !== mine) return;
     lastActive = Date.now();
+    // 파일을 받을 수 있는 앱(1.7~)이면 파일 보내기를 보인다
+    if (meta.files && !session.files && (!session.device || !meta.device || meta.device === session.device)) { session.files = true; drawFiles(); }
     // 한 번에 한 기기만 연결한다: 이미 연결된 기기가 아닌 곳에서 온 것은 받지 않는다
     // (기기 번호가 없는 예전 앱은 그대로 받아 준다)
     var other = meta.device && session.device && meta.device !== session.device;
@@ -746,6 +794,24 @@
       if (meta.rid) post({ type: 'recv', rid: meta.rid, to: session.device }).catch(function () {});
       if (relay === 'f' && m.key) fetch(fbUrl('m/' + m.key), { method: 'DELETE' }).catch(function () {});
     }
+    // 아이폰 파일 보관함에서 서버를 거쳐 보낸 파일 (앱 1.6~): 조각을 받아 이어 붙이고, 받았다고 알린 뒤 서버에서 지운다
+    if (meta.type === 'file' && relay === 'f' && m.f && m.n > 0 && m.n <= 20) {
+      try {
+        var parts = [];
+        for (var i = 0; i < m.n; i++) {
+          var r = await fetch(fbUrl('f/' + m.f + '/' + i));
+          var v = await r.json();
+          if (typeof v !== 'string') throw new Error('part');
+          parts.push(v);
+        }
+        var fileBytes = await open(unb64(parts.join('')));
+        if (session !== mine) return;
+        inboxAdd({ id: meta.rid || m.key, kind: 'file', bytes: fileBytes, name: meta.name || t('file'), time: meta.time });
+        if (meta.rid) post({ type: 'recv', rid: meta.rid, to: session.device }).catch(function () {});
+      } catch (e) {}
+      fetch(fbUrl('f/' + m.f), { method: 'DELETE' }).catch(function () {});
+      if (m.key) fetch(fbUrl('m/' + m.key), { method: 'DELETE' }).catch(function () {});
+    }
     if (meta.type === 'bye') {
       // 끝낸 쪽 대신 받은 쪽이 Firebase 에 남은 방을 지운다
       if (relay === 'f') fetch(FB + 'ps/' + session.topic + '.json', { method: 'DELETE' }).catch(function () {});
@@ -759,6 +825,8 @@
   // 앱 쪽: App/DirectLink.html (보이지 않는 웹 화면) + App/DirectLink.swift
   var rtc = { pc: null, dc: null, ready: false, waiters: {} };
   // 지금 보내는 길을 늘 보여 준다: 바로(같은 와이파이) · 바로 연결 시도 중 · 서버 거침
+  // 파일 (Tabler file): 아이폰 파일 보관함에서 온 것
+  var FILEIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/></svg>';
   var WIFI = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>';
   var CLOUD = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10a4 4 0 0 1 0 8z"/></svg>';
   function drawDirect() {
@@ -807,6 +875,7 @@
         cur.parts.forEach(function (p) { all.set(new Uint8Array(p), off); off += p.byteLength; });
         cur = null;
         if (meta.type === 'image' && all.length) inboxAdd({ id: m.id, kind: 'image', bytes: all, name: meta.name, direct: true });
+        else if (meta.type === 'file' && all.length) inboxAdd({ id: m.id, kind: 'file', bytes: all, name: meta.name, direct: true });
         else if (meta.type === 'text') { var t = meta.text || new TextDecoder().decode(all); if (t) inboxAdd({ id: m.id, kind: 'text', text: t, direct: true }); }
         try { dc.send(JSON.stringify({ k: 'ack', id: m.id })); } catch (err) {}
         lastActive = Date.now();
@@ -893,6 +962,7 @@
     inboxIds[it.id] = 1;
     it.time = it.time || Date.now(); it.fresh = true;
     if (it.kind === 'image') { it.type = imageType(it.bytes); it.url = URL.createObjectURL(new Blob([it.bytes], { type: it.type })); }
+    if (it.kind === 'file') it.url = URL.createObjectURL(new Blob([it.bytes], { type: 'application/octet-stream' }));
     inbox.unshift(it);
     var auto = it.kind === 'text' && $('autocopy').checked && document.hasFocus();
     var finish = function (copied) {
@@ -901,7 +971,7 @@
       if (tab !== 'inbox') { if (!ready().length && !sending) showTab('inbox'); else unseen++; }
       if (document.hidden || !document.hasFocus()) freshCount++;
       drawBadge(); drawInbox();
-      toast(t(it.kind === 'image' ? 'toastImg' : (copied ? 'toastTextCopied' : 'toastText')));
+      toast(t(it.kind === 'image' ? 'toastImg' : it.kind === 'file' ? 'toastFile' : (copied ? 'toastTextCopied' : 'toastText')));
       setTimeout(function () { it.fresh = false; drawInbox(); }, 2500);
       if (copied) setTimeout(function () { it.copied = false; drawInbox(); }, 2500);
     };
@@ -924,7 +994,8 @@
       }
       var body = document.createElement('div'); body.className = 'body';
       var txt = document.createElement('div'); txt.className = 'txt';
-      txt.textContent = it.kind === 'text' ? it.text : (it.name || t('photo'));
+      if (it.kind === 'file') { var fi = document.createElement('div'); fi.className = 'fileic'; fi.innerHTML = FILEIC; row.appendChild(fi); }
+      txt.textContent = it.kind === 'text' ? it.text : (it.name || t(it.kind === 'file' ? 'file' : 'photo'));
       body.appendChild(txt);
       var when = document.createElement('div'); when.className = 'when';
       when.textContent = hhmm(it.time) + ' · ' + (it.kind === 'text' ? t('chars', { n: it.text.length.toLocaleString(timeLocale()) }) : sizeText(it.bytes.length)) + t(it.direct ? 'viaDirect' : 'viaServer');
@@ -935,6 +1006,13 @@
       if (it.kind === 'text') {
         btn(it.copied ? t('copied') : t('copy'), it.copied ? 'done' : 'pri', function () {
           copyText(it.text).then(function (ok) { if (!ok) return toast(t('copyFail')); it.copied = true; drawInbox(); setTimeout(function () { it.copied = false; drawInbox(); }, 1600); });
+        });
+      } else if (it.kind === 'file') {
+        // 파일은 받은 이름 그대로 저장
+        btn(it.saved ? t('saved') : t('save'), it.saved ? 'done' : 'pri', function () {
+          var a = document.createElement('a'); a.href = it.url; a.download = it.name || 'Pinshot-file';
+          document.body.appendChild(a); a.click(); a.remove();
+          it.saved = true; drawInbox();
         });
       } else {
         btn(it.icopied ? t('copied') : t('copyImage'), it.icopied ? 'done' : 'pri', function () {
@@ -973,7 +1051,12 @@
   // 보낼 것: 이미지와 메모 칸을 여러 개 쌓아 두고 한꺼번에 보낸다
   var queue = [], qseq = 0;
   function emptyMemo() { return { id: ++qseq, kind: 'text', text: '' }; }
-  function ready() { return queue.filter(function (q) { return q.kind === 'img' || q.text.trim(); }); }
+  function ready() { return queue.filter(function (q) { return q.kind === 'img' || q.kind === 'file' || q.text.trim(); }); }
+  function drawFiles() {
+    var on = !!(session && session.files);
+    $('addfile').hidden = !on;
+    $('drop').dataset.i18n = on ? 'dropFiles' : 'drop'; $('drop').textContent = t($('drop').dataset.i18n);
+  }
   function sync() {
     var n = ready().length;
     $('send').disabled = sending || !n;
@@ -987,7 +1070,10 @@
     box.innerHTML = '';
     queue.forEach(function (q) {
       var row = document.createElement('div'); row.className = 'qi';
-      if (q.kind === 'img') {
+      if (q.kind === 'file') {
+        var fi = document.createElement('div'); fi.className = 'fileic'; fi.innerHTML = FILEIC; row.appendChild(fi);
+        var fn = document.createElement('span'); fn.className = 'nm'; fn.textContent = q.label; row.appendChild(fn);
+      } else if (q.kind === 'img') {
         var img = document.createElement('img'); img.alt = ''; img.src = q.url; row.appendChild(img);
         var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = q.label || q.name; row.appendChild(nm);
         var dr = document.createElement('button'); dr.type = 'button'; dr.className = 'plain dr'; dr.textContent = t('penDraw');
@@ -1117,6 +1203,22 @@
       draw(); sync();
     });
   }
+  // 이미지가 아닌 파일: 줄이지 않고 그대로, 아이폰의 파일 보관함으로 간다
+  function takeFile(file) {
+    if (!file) return;
+    if (!(session && session.files)) { fail(t('fileNeedApp')); return; }
+    if (file.size > MAX_FILE) { fail(t('fileTooBig', { name: file.name })); return; }
+    fail('');
+    file.arrayBuffer().then(function (buf) {
+      var item = { id: ++qseq, kind: 'file', bytes: new Uint8Array(buf), name: file.name || t('file'), label: (file.name || t('file')) + ' · ' + sizeText(file.size) };
+      var at = queue.findIndex(function (x) { return x.kind === 'text' && !x.text.trim(); });
+      if (at < 0) queue.push(item); else queue.splice(at, 0, item);
+      draw(); sync();
+    });
+  }
+  function takeAny(file) { if (file && /^image\//.test(file.type)) takeImage(file); else takeFile(file); }
+  $('addfile').addEventListener('click', function () { $('filepick').click(); });
+  $('filepick').addEventListener('change', function () { Array.prototype.forEach.call($('filepick').files, takeFile); $('filepick').value = ''; });
   function onPaste(e) {
     var items = (e.clipboardData && e.clipboardData.items) || [], found = false;
     for (var i = 0; i < items.length; i++) if (items[i].type.indexOf('image') === 0) { found = true; takeImage(items[i].getAsFile()); }
@@ -1124,8 +1226,11 @@
   }
   $('drop').addEventListener('paste', onPaste);
   document.addEventListener('paste', function (e) { if (!$('conn').hidden && e.target === document.body) onPaste(e); });
-  ['dragenter', 'dragover'].forEach(function (n) { $('drop').addEventListener(n, function (e) { e.preventDefault(); $('drop').classList.add('over'); }); });
-  ['dragleave', 'drop'].forEach(function (n) { $('drop').addEventListener(n, function (e) { e.preventDefault(); $('drop').classList.remove('over'); if (n === 'drop') Array.prototype.forEach.call(e.dataTransfer.files, takeImage); }); });
+  // 끌어다 놓기: 보내기 칸 어디에 놓아도 받는다 (칸 밖에 놓아도 브라우저가 파일을 열어 페이지를 떠나지 않게 막는다)
+  ['dragenter', 'dragover'].forEach(function (n) { $('tsend').addEventListener(n, function (e) { e.preventDefault(); $('drop').classList.add('over'); }); });
+  $('tsend').addEventListener('dragleave', function (e) { if (!e.relatedTarget || !$('tsend').contains(e.relatedTarget)) $('drop').classList.remove('over'); });
+  $('tsend').addEventListener('drop', function (e) { $('drop').classList.remove('over'); if (!e.dataTransfer.files.length) return; e.preventDefault(); e.stopPropagation(); $('drop').classList.remove('over'); Array.prototype.forEach.call(e.dataTransfer.files, takeAny); });
+  ['dragover', 'drop'].forEach(function (n) { document.addEventListener(n, function (e) { if (!$('conn').hidden) e.preventDefault(); }); });
   $('addmemo').addEventListener('click', function () {
     queue.push(emptyMemo()); draw(); sync();
     var boxes = $('queue').querySelectorAll('textarea'); if (boxes.length) boxes[boxes.length - 1].focus();
@@ -1151,6 +1256,10 @@
           if (await rtcSend(rid, { type: 'image', name: q.name }, q.bytes)) direct++;
           else await post({ type: 'image', name: q.name, rid: rid }, q.bytes);
           if (q.url) URL.revokeObjectURL(q.url);
+        } else if (q.kind === 'file') {
+          if (await rtcSend(rid, { type: 'file', name: q.name }, q.bytes)) direct++;
+          else if (relay !== 'f') throw new Error(t('fileNoRelay'));
+          else await post({ type: 'file', name: q.name, rid: rid }, q.bytes);
         } else {
           var text = q.text.trim(), bytes = new TextEncoder().encode(text);
           // 긴 글도 한 메시지 크기 한도에 걸리지 않게 바이트 조각으로 보낸다
