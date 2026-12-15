@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>폴더 플레이어 · Folder Player</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.65; color: #1b2030; background: #fff; margin: 0; padding: 40px 20px 64px; }
+  main { max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 19px; margin: 36px 0 8px; }
+  p, li { font-size: 16px; }
+  li { margin-bottom: 6px; }
+  .lead { color: #5a6275; margin: 0; }
+  .nav { font-size: 14px; margin-bottom: 28px; }
+  a { color: #007aff; }
+  hr { border: 0; border-top: 1px solid #dfe3ea; margin: 40px 0 0; }
+  @media (prefers-color-scheme: dark) { body { background: #111317; color: #eceff5; } .lead { color: #a9b2c3; } hr { border-color: #2c3442; } a { color: #6c9bff; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="nav"><a href="/">7788dev 앱</a> · <a href="#en">English</a></p>
+  <h1>폴더 플레이어</h1>
+  <p class="lead">내 기기와 내 NAS에 있는 영상 폴더를 차례로 이어 보는 아이패드 영상 플레이어입니다.</p>
+
+  <h2>앱 소개</h2>
+  <p>폴더를 고르면 1화, 2화 … 처럼 이름 순서대로 영상을 이어서 재생합니다. MP4 · MKV · AVI 등 여러 형식과 SRT · SMI 자막을 지원하고, 보던 위치를 기억합니다. 같은 와이파이의 NAS(FTP)에 있는 영상도 내려받지 않고 바로 볼 수 있습니다. iOS 27 이상에서는 USB-C로 연결한 외부 모니터에 영상과 자막만 화면 가득 보여 줍니다.</p>
+  <p>폴더 플레이어는 영상을 판매하거나 제공하지 않는 <strong>영상 플레이어</strong>입니다. 사용자가 가진 파일만 재생합니다.</p>
+
+  <h2 id="privacy">개인정보처리방침</h2>
+  <p>시행일: 2026년 12월 15일</p>
+  <ul>
+    <li><strong>개발자는 사용자 정보를 모으지 않습니다.</strong> 개발자는 회원 가입이나 사용자 데이터를 보관하는 서버를 운영하지 않으며, 사용자의 영상, 자막, 사용 기록을 개발자에게 보내지 않습니다.</li>
+    <li><strong>데이터는 기기에 저장됩니다.</strong> 연결한 폴더 목록, 썸네일, 보던 위치, 자막 설정은 기기 안에만 저장됩니다. 연결한 폴더의 파일은 복사하지 않고 그 자리에서 읽습니다.</li>
+    <li><strong>원격(FTP) 연결.</strong> 사용자가 등록한 서버에만 접속합니다. 서버 주소와 아이디는 기기에, 비밀번호는 기기의 키체인에 저장되며 다른 곳으로 보내지 않습니다. 원격 영상은 기기 안에서만 중계해 재생합니다.</li>
+    <li><strong>권한.</strong> 앱은 사진, 카메라, 마이크, 연락처, 위치 권한을 요청하지 않습니다. 로컬 네트워크 권한은 같은 와이파이의 NAS에 접속할 때만 씁니다. 파일은 앱 폴더와 사용자가 파일 앱에서 직접 고른 폴더만 엽니다.</li>
+    <li><strong>광고 (Google AdMob).</strong> 폴더 목록 화면 아래에 Google AdMob 광고가 나옵니다(재생 화면에는 없음). 광고를 보여 주고 성과를 재기 위해 Google이 기기 정보(기기 종류, OS 버전, IP 주소와 이를 통한 대략적인 위치), 앱별 식별자, 광고를 보거나 누른 기록, 오류 · 성능 정보를 수집할 수 있습니다. 앱은 추적 허용(App Tracking Transparency)을 요청하지 않으므로, 다른 회사의 앱·웹사이트와 묶어 추적하는 데 쓰이는 광고 식별자(IDFA)는 넘어가지 않습니다. Google이 정보를 쓰는 방식은 <a href="https://policies.google.com/technologies/partner-sites">Google 파트너 사이트 정책</a>과 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>을 따릅니다.</li>
+    <li><strong>방침이 바뀌면</strong> 이 페이지에 시행일과 함께 알립니다.</li>
+  </ul>
+
+  <h2 id="support">문의 · 지원</h2>
+  <p>사용 중 문제나 궁금한 점, 개인정보 관련 요청은 <a href="mailto:7788dev@gmail.com">7788dev@gmail.com</a> 으로 보내 주세요.</p>
+  <hr>
+
+  <h1 id="en" lang="en" style="margin-top:40px">Folder Player</h1>
+  <div lang="en">
+  <p class="lead">An iPad video player that plays the video folders on your device and your NAS, one episode after another.</p>
+
+  <h2>About</h2>
+  <p>Pick a folder and Folder Player plays its videos in name order (episode 2 before episode 10). It supports MP4, MKV, AVI and more, SRT and SMI subtitles, and remembers where you left off. Videos on a NAS (FTP) on the same Wi-Fi play without downloading. On iOS 27 or later, only the video and subtitles fill an external monitor connected over USB-C.</p>
+  <p>Folder Player is a <strong>video player</strong> that does not sell or provide any videos. It only plays files you have.</p>
+
+  <h2 id="privacy-en">Privacy Policy</h2>
+  <p>Effective: December 15, 2026</p>
+  <ul>
+    <li><strong>The developer does not collect your information.</strong> There is no account and no server that stores user data. Your videos, subtitles and usage are never sent to the developer.</li>
+    <li><strong>Data stays on your device.</strong> Linked folders, thumbnails, playback positions and subtitle settings are stored only on your device. Files in linked folders are read in place, not copied.</li>
+    <li><strong>Remote (FTP) connections.</strong> The app connects only to servers you add. Server addresses and user names are stored on your device and passwords in the device Keychain; they are never sent anywhere else. Remote videos are relayed and played inside the device only.</li>
+    <li><strong>Permissions.</strong> The app does not ask for access to Photos, Camera, Microphone, Contacts or Location. Local Network access is used only to reach a NAS on your Wi-Fi. It only opens its own folder and folders you choose in the Files app.</li>
+    <li><strong>Advertising (Google AdMob).</strong> Google AdMob ads appear at the bottom of the folder list screens (never during playback). To show ads and measure them, Google may collect device information (model, OS version, IP address and an approximate location derived from it), app-specific identifiers, ad views and taps, and crash and performance data. The app does not request App Tracking Transparency, so the advertising identifier (IDFA) used to track you across other companies' apps and websites is not shared. Google's use of this information is governed by <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+    <li><strong>Changes</strong> to this policy will be posted on this page with a new effective date.</li>
+  </ul>
+
+  <h2 id="support-en">Contact &amp; Support</h2>
+  <p>For problems, questions or privacy requests, email <a href="mailto:7788dev@gmail.com">7788dev@gmail.com</a>.</p>
+  <hr>
+  </div>
+</main>
+</body>
+</html>

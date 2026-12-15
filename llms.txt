@@ -15,3 +15,4 @@ Pinshot (English): an iPhone/iPad app that pins screenshots and text notes in a 
 - [MP3 팟캐스트](https://7788dev-alt.github.io/PodPlayer/): 내 MP3 폴더를 팟캐스트처럼 듣기
 - [웹툰뷰어](https://7788dev-alt.github.io/WebtoonViewer/): 내 만화 파일을 세로로 이어 보기
 - [ClipKey](https://7788dev-alt.github.io/ClipKey/): 클립보드 기록 키보드
+- [폴더 플레이어](https://7788dev-alt.github.io/FolderPlayer/): 내 영상 폴더를 차례로 이어 보기 (아이패드, MKV · 자막 · NAS · 외부 모니터)
