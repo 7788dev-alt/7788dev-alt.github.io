@@ -152,6 +152,9 @@
   .dlg .dh b { font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dlg .db { padding: 16px 18px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
   .dlg .full mark { background: #ffb340; color: inherit; border-radius: 3px; }
+  .dlg .full a.lnk { color: #1a5fd0; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+  .dlg .full a.lnk:hover { background: rgba(26, 95, 208, .12); border-radius: 3px; }
+  .dlg .full a.lnk:active { background: rgba(26, 95, 208, .25); }
   .dlg .full { white-space: pre-wrap; word-break: break-word; font-size: 15px; background: #fff6b8; color: #1b2030; border-radius: 10px; padding: 14px; }
   .dlg .full .chk label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
   .dlg .full .chk input { width: 17px; height: 17px; margin: 2px 0 0; flex: none; accent-color: #1b2030; cursor: pointer; }
@@ -1245,18 +1248,36 @@
   }
 
   // 검색어를 칠하고 처음 찾은 곳까지 넘긴다 (앱과 같게)
+  // 글 속 주소(http · https · www.)는 링크로: 누르면 새 탭으로 연다 (앱 크게 보기의 링크와 같게). 검색어 표시는 링크 안에서도 그대로.
+  var URL_RE = /(?:https?:\/\/|www\.)[^\s<>"'`]+/gi;
   function markText(box, text, q) {
-    var low = text.toLowerCase(), ql = q.toLowerCase(), at = 0, first = null;
+    var at = 0, m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text))) {
+      var url = m[0].replace(/[.,;:!?'")\]}>…。、」』]+$/, '');
+      // 닫는 괄호는 주소 안에 여는 괄호가 있을 때만 주소로 본다 (위키 주소 등)
+      if (m[0].charAt(url.length) === ')' && url.split('(').length > url.split(')').length) url += ')';
+      if (!url || /^(https?:\/\/|www\.)$/i.test(url)) continue;
+      markPlain(box, text.slice(at, m.index), q);
+      var a = document.createElement('a'); a.className = 'lnk'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.href = /^www\./i.test(url) ? 'https://' + url : url;
+      markPlain(a, url, q); box.appendChild(a);
+      at = m.index + url.length; URL_RE.lastIndex = at;
+    }
+    markPlain(box, text.slice(at), q);
+    var first = q ? box.querySelector('mark') : null;
+    if (first) setTimeout(function () { first.scrollIntoView({ block: 'center' }); }, 0);
+  }
+  function markPlain(box, text, q) {
+    var low = text.toLowerCase(), ql = q.toLowerCase(), at = 0;
     while (ql) {
       var i = low.indexOf(ql, at);
       if (i < 0) break;
       box.appendChild(document.createTextNode(text.slice(at, i)));
       var mk = document.createElement('mark'); mk.textContent = text.slice(i, i + ql.length); box.appendChild(mk);
-      if (!first) first = mk;
       at = i + ql.length;
     }
     box.appendChild(document.createTextNode(text.slice(at)));
-    if (first) setTimeout(function () { first.scrollIntoView({ block: 'center' }); }, 0);
   }
 
   // 체크 메모: 줄 앞 ☐ / ☑ 를 체크박스로 보이고, 누르면 잠시 모았다가 저장 (앱과 같은 글 형식)
