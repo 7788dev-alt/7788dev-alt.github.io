@@ -165,6 +165,8 @@
   .unlock { display: flex; flex-direction: column; gap: 10px; }
   .unlock input { font: inherit; font-size: 15px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
   .unlock button { align-self: flex-start; }
+  .unlock .uqr { align-self: center; background: #fff; padding: 12px; border-radius: 12px; line-height: 0; min-width: 224px; min-height: 224px; }
+  .unlock .uqr.off { opacity: .15; }
   .ed { display: flex; flex-direction: column; gap: 10px; }
   /* PC 덧그리기 */
   .drawbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -295,7 +297,7 @@
       count: '{n}개', synced: '아이폰에서 올린 때: {t}', staleSync: '아이폰에 반영되지 않은 변경이 있는데, 앱이 하루 넘게 올리지 않았습니다. 아이폰 Pinshot의 구글 연결이 풀렸거나 동기화가 꺼져 있을 수 있습니다. 앱의 설정 > 백업에서 확인해 주세요.', locked: '잠긴 항목', loading: '불러오는 중…',
       noApp: '아직 앱이 없다면', appStore: 'App Store에서 받기',
       noSync: '드라이브에 동기화 목록이 없습니다. 아이폰 Pinshot의 설정 > 백업 > 구글 드라이브에서 "PC와 동기화"를 켜 주세요. 켰는데도 안 보이면 앱과 같은 구글 계정인지 확인해 주세요.',
-      sinkOn: '체크한 항목은 아래로 내려갑니다. 아이폰 앱 설정에서 끌 수 있습니다.', sinkOff: '체크해도 순서는 그대로입니다. 아이폰 앱 설정의 "체크한 항목을 아래로 보내기"가 꺼져 있습니다.', drawHidden: '이 메모의 펜슬 선은 PC에서 보이지 않습니다. 아이폰 · 아이패드 앱에서 보세요.', empty: '항목이 없습니다.', close: '닫기', askPassword: '잠긴 항목입니다. 아이폰에서 정한 PC 잠금 암호(백업 암호)를 넣어 주세요.', password: '암호', open: '열기', wrongPassword: '암호가 맞지 않습니다.', created: '만든 때', updated: '고친 때', lockedNote: '잠긴 항목입니다. 아이폰 Pinshot의 설정 > 백업 > 구글 드라이브에서 "잠긴 항목도 PC에서 열기"를 켜면 여기서 암호로 열 수 있습니다.', thumbNote: 'PC에는 작은 미리보기만 올라옵니다.', noMatch: '맞는 항목이 없습니다.', all: '전체', failed: '불러오지 못했습니다: {e}', limits: 'PC에서 고친 내용은 드라이브에 바로 저장되고, 아이폰에서 Pinshot을 열 때 반영됩니다. 고정(화면 위에 띄우기), 잠긴 항목 수정 · 삭제, 그림 추가, 글 모양(크기 · 색) 바꾸기는 아이폰 앱에서 해 주세요.', saving: '저장 중…', deleting: '삭제 중…', saved: '저장했습니다 · 아이폰에서 앱을 열면 반영됩니다', deleted: '삭제했습니다 · 아이폰에서 앱을 열면 반영됩니다', fetching: '새로고침 중…', fetched: '최신 내용으로 새로고침했습니다', nothingNew: '새로 바뀐 내용이 없습니다', logoutConfirm: '로그아웃할까요? 이 탭에 기억한 목록도 지워집니다.', publicPC: '공용 PC에서는 다 쓴 뒤 꼭 로그아웃해 주세요. 탭을 닫아도 브라우저가 탭을 복원하면 목록이 다시 보일 수 있습니다.', bigView: '크게 보기', actual: '원본 크기', newGroup: '새 그룹', renameGroup: '그룹 이름 바꾸기', deleteGroup: '그룹 삭제', deleteGroupConfirm: '"{g}" 그룹을 지울까요? 안의 항목은 지워지지 않고 그룹 없음이 됩니다.', groupMade: '그룹을 만들었습니다 · 아이폰에서 앱을 열면 반영됩니다', groupRenamed: '그룹 이름을 바꿨습니다 · 아이폰에서 앱을 열면 반영됩니다', groupDeleted: '그룹을 지웠습니다 · 아이폰에서 앱을 열면 반영됩니다', groupExists: '"{g}" 그룹이 이미 있습니다.', draw: '그리기', eraser: '지우개', undo: '되돌리기', clearAll: '모두 지우기', lineWidth: '굵기', drawNote: '그린 선은 아이폰에서 Pinshot을 열 때 그림에 합쳐집니다. 합쳐진 뒤에는 선을 하나씩 고칠 수 없습니다.', drawSaved: '그림을 저장했습니다 · 아이폰에서 앱을 열면 반영됩니다', drawPending: '그린 선 · 아이폰 반영 대기', favorites: '즐겨찾기', favToggle: '즐겨찾기', adjust: '보정', brightness: '밝기', contrast: '대비', saturation: '채도', resetAdjust: '원래대로', autoAdjust: '자동 보정', adjustNote: '보정은 아이폰에서 Pinshot을 열 때 원본 그림에 적용됩니다. 여기 미리보기와 조금 다를 수 있습니다.', adjustSaved: '보정을 저장했습니다 · 아이폰에서 앱을 열면 반영됩니다', adjustPending: '보정 · 아이폰 반영 대기', group: '그룹', noGroup: '그룹 없음', foldAll: '모두 접기', unfoldAll: '모두 펼치기', viewList: '목록 보기', viewCard: '카드 보기', discard: '저장하지 않은 내용이 있습니다. 버리고 닫을까요?', newNote: '+ 새 노트', newNoteTitle: '새 노트', newMemo: '+ 새 메모', edit: '수정', del: '삭제', save: '저장', cancel: '취소', titlePh: '이름 (비우면 첫 줄)', textPh: '내용', checklist: '체크리스트', paneSide: '오른쪽에 고정', paneModal: '창으로 띄우기', tagsPh: '#태그 입력 후 Enter', pending: '아이폰 반영 대기', delConfirm: '이 항목을 지울까요? 아이폰에서 앱을 열 때 지워지고, 잠깐 동안 되돌릴 수 있습니다.', saveFailed: '저장하지 못했습니다: {e}', newTitle: '새 메모', editNote: '아이폰에서 Pinshot을 열면 반영됩니다. 같은 항목을 아이폰에서 더 나중에 고쳤으면 아이폰 쪽이 남습니다.'
+      sinkOn: '체크한 항목은 아래로 내려갑니다. 아이폰 앱 설정에서 끌 수 있습니다.', sinkOff: '체크해도 순서는 그대로입니다. 아이폰 앱 설정의 "체크한 항목을 아래로 보내기"가 꺼져 있습니다.', drawHidden: '이 메모의 펜슬 선은 PC에서 보이지 않습니다. 아이폰 · 아이패드 앱에서 보세요.', empty: '항목이 없습니다.', close: '닫기', qrAsk: '아이폰 카메라로 이 QR을 찍고 Pinshot에서 허용해 주세요. 10분 동안 열립니다.', qrExpired: 'QR이 만료됐습니다.', qrNew: '새 QR 보기', useCode: '아이폰이 없나요? 복구 코드로 열기', askCode: '아이폰에서 받은 복구 코드 26자를 넣어 주세요.', code: '복구 코드', wrongCode: '복구 코드가 맞지 않습니다.', qrFail: 'QR을 만들지 못했습니다. 복구 코드로 열어 주세요.', backToQR: 'QR로 돌아가기', qrAria: '잠긴 항목 열기 QR', askPassword: '잠긴 항목입니다. 아이폰에서 정한 PC 잠금 암호(백업 암호)를 넣어 주세요.', password: '암호', open: '열기', wrongPassword: '암호가 맞지 않습니다.', created: '만든 때', updated: '고친 때', lockedNote: '잠긴 항목입니다. 아이폰 Pinshot의 설정 > 백업 > 구글 드라이브에서 "잠긴 항목도 PC에서 열기"를 켜면 여기서 열 수 있습니다.', thumbNote: 'PC에는 작은 미리보기만 올라옵니다.', noMatch: '맞는 항목이 없습니다.', all: '전체', failed: '불러오지 못했습니다: {e}', limits: 'PC에서 고친 내용은 드라이브에 바로 저장되고, 아이폰에서 Pinshot을 열 때 반영됩니다. 고정(화면 위에 띄우기), 잠긴 항목 수정 · 삭제, 그림 추가, 글 모양(크기 · 색) 바꾸기는 아이폰 앱에서 해 주세요.', saving: '저장 중…', deleting: '삭제 중…', saved: '저장했습니다 · 아이폰에서 앱을 열면 반영됩니다', deleted: '삭제했습니다 · 아이폰에서 앱을 열면 반영됩니다', fetching: '새로고침 중…', fetched: '최신 내용으로 새로고침했습니다', nothingNew: '새로 바뀐 내용이 없습니다', logoutConfirm: '로그아웃할까요? 이 탭에 기억한 목록도 지워집니다.', publicPC: '공용 PC에서는 다 쓴 뒤 꼭 로그아웃해 주세요. 탭을 닫아도 브라우저가 탭을 복원하면 목록이 다시 보일 수 있습니다.', bigView: '크게 보기', actual: '원본 크기', newGroup: '새 그룹', renameGroup: '그룹 이름 바꾸기', deleteGroup: '그룹 삭제', deleteGroupConfirm: '"{g}" 그룹을 지울까요? 안의 항목은 지워지지 않고 그룹 없음이 됩니다.', groupMade: '그룹을 만들었습니다 · 아이폰에서 앱을 열면 반영됩니다', groupRenamed: '그룹 이름을 바꿨습니다 · 아이폰에서 앱을 열면 반영됩니다', groupDeleted: '그룹을 지웠습니다 · 아이폰에서 앱을 열면 반영됩니다', groupExists: '"{g}" 그룹이 이미 있습니다.', draw: '그리기', eraser: '지우개', undo: '되돌리기', clearAll: '모두 지우기', lineWidth: '굵기', drawNote: '그린 선은 아이폰에서 Pinshot을 열 때 그림에 합쳐집니다. 합쳐진 뒤에는 선을 하나씩 고칠 수 없습니다.', drawSaved: '그림을 저장했습니다 · 아이폰에서 앱을 열면 반영됩니다', drawPending: '그린 선 · 아이폰 반영 대기', favorites: '즐겨찾기', favToggle: '즐겨찾기', adjust: '보정', brightness: '밝기', contrast: '대비', saturation: '채도', resetAdjust: '원래대로', autoAdjust: '자동 보정', adjustNote: '보정은 아이폰에서 Pinshot을 열 때 원본 그림에 적용됩니다. 여기 미리보기와 조금 다를 수 있습니다.', adjustSaved: '보정을 저장했습니다 · 아이폰에서 앱을 열면 반영됩니다', adjustPending: '보정 · 아이폰 반영 대기', group: '그룹', noGroup: '그룹 없음', foldAll: '모두 접기', unfoldAll: '모두 펼치기', viewList: '목록 보기', viewCard: '카드 보기', discard: '저장하지 않은 내용이 있습니다. 버리고 닫을까요?', newNote: '+ 새 노트', newNoteTitle: '새 노트', newMemo: '+ 새 메모', edit: '수정', del: '삭제', save: '저장', cancel: '취소', titlePh: '이름 (비우면 첫 줄)', textPh: '내용', checklist: '체크리스트', paneSide: '오른쪽에 고정', paneModal: '창으로 띄우기', tagsPh: '#태그 입력 후 Enter', pending: '아이폰 반영 대기', delConfirm: '이 항목을 지울까요? 아이폰에서 앱을 열 때 지워지고, 잠깐 동안 되돌릴 수 있습니다.', saveFailed: '저장하지 못했습니다: {e}', newTitle: '새 메모', editNote: '아이폰에서 Pinshot을 열면 반영됩니다. 같은 항목을 아이폰에서 더 나중에 고쳤으면 아이폰 쪽이 남습니다.'
     },
     en: {
       title: 'Pinshot My List', navSend: 'Send & Receive', navList: 'My List',
@@ -305,7 +307,7 @@
       count: '{n} items', synced: 'Uploaded from iPhone: {t}', staleSync: 'There are changes waiting for your iPhone, but the app hasn\'t uploaded for over a day. Pinshot on your iPhone may have lost its Google connection, or sync may be off. Check Settings > Backup in the app.', locked: 'Locked Item', loading: 'Loading…',
       noApp: 'Don\'t have the app yet?', appStore: 'Download on the App Store',
       noSync: 'No synced list found in Drive. Turn on "Sync with PC" in Pinshot on your iPhone (Settings > Backup > Google Drive). If it is on, check that you signed in with the same Google account as the app.',
-      sinkOn: 'Checked items move to the bottom. You can turn this off in the iPhone app\'s Settings.', sinkOff: 'Checking items doesn\'t change their order. "Move Checked Items to Bottom" is off in the iPhone app\'s Settings.', drawHidden: 'Pencil drawings on this memo don\'t appear on PC. View them in the iPhone or iPad app.', empty: 'No items.', close: 'Close', askPassword: 'This item is locked. Enter the PC lock password (backup password) you set on your iPhone.', password: 'Password', open: 'Open', wrongPassword: 'Incorrect password.', created: 'Created', updated: 'Edited', lockedNote: 'This item is locked. Turn on "Open Locked Items on PC Too" in Pinshot on your iPhone (Settings > Backup > Google Drive) to open it here with a password.', thumbNote: 'Only a small preview is uploaded for PC.', noMatch: 'No matching items.', all: 'All', failed: 'Couldn\'t load: {e}', limits: 'Changes made on PC are saved to Drive right away and applied when you open Pinshot on your iPhone. Pinning (floating on screen), editing or deleting locked items, adding images, and changing text style (size, color) must be done in the iPhone app.', saving: 'Saving…', deleting: 'Deleting…', saved: 'Saved · applied when you open the app on your iPhone', deleted: 'Deleted · applied when you open the app on your iPhone', fetching: 'Refreshing…', fetched: 'Refreshed with the latest changes', nothingNew: 'Nothing new', logoutConfirm: 'Sign out? The list remembered in this tab will also be cleared.', publicPC: 'On a shared PC, be sure to log out when you\'re done. Even after closing the tab, the list may reappear if the browser restores tabs.', bigView: 'Enlarge', actual: 'Actual Size', newGroup: 'New Group', renameGroup: 'Rename Group', deleteGroup: 'Delete Group', deleteGroupConfirm: 'Delete the group "{g}"? Its items won\'t be deleted; they\'ll become ungrouped.', groupMade: 'Group created · applied when you open the app on your iPhone', groupRenamed: 'Group renamed · applied when you open the app on your iPhone', groupDeleted: 'Group deleted · applied when you open the app on your iPhone', groupExists: 'A group named "{g}" already exists.', draw: 'Draw', eraser: 'Eraser', undo: 'Undo', clearAll: 'Clear All', lineWidth: 'Width', drawNote: 'Your drawing is merged into the image when you open Pinshot on your iPhone. After that, lines can\'t be edited one by one.', drawSaved: 'Drawing saved · applied when you open the app on your iPhone', drawPending: 'Drawing · waiting for iPhone', favorites: 'Favorites', favToggle: 'Favorite', adjust: 'Adjust', brightness: 'Brightness', contrast: 'Contrast', saturation: 'Saturation', resetAdjust: 'Reset', autoAdjust: 'Auto Adjust', adjustNote: 'Adjustments are applied to the original image when you open Pinshot on your iPhone. The result may differ slightly from this preview.', adjustSaved: 'Adjustment saved · applied when you open the app on your iPhone', adjustPending: 'Adjustment · waiting for iPhone', group: 'Group', noGroup: 'No Group', foldAll: 'Collapse All', unfoldAll: 'Expand All', viewList: 'List View', viewCard: 'Card View', discard: 'You have unsaved changes. Discard and close?', newNote: '+ New Note', newNoteTitle: 'New Note', newMemo: '+ New Memo', edit: 'Edit', del: 'Delete', save: 'Save', cancel: 'Cancel', titlePh: 'Name (first line if empty)', textPh: 'Text', checklist: 'Checklist', paneSide: 'Pin to Right Side', paneModal: 'Open as Window', tagsPh: 'Type a #tag and press Enter', pending: 'Waiting for iPhone', delConfirm: 'Delete this item? It will be deleted when you open the app on your iPhone, and you can undo it for a moment.', saveFailed: 'Couldn\'t save: {e}', newTitle: 'New Memo', editNote: 'Changes are applied when you open Pinshot on your iPhone. If the same item was edited later on your iPhone, the iPhone version is kept.'
+      sinkOn: 'Checked items move to the bottom. You can turn this off in the iPhone app\'s Settings.', sinkOff: 'Checking items doesn\'t change their order. "Move Checked Items to Bottom" is off in the iPhone app\'s Settings.', drawHidden: 'Pencil drawings on this memo don\'t appear on PC. View them in the iPhone or iPad app.', empty: 'No items.', close: 'Close', qrAsk: 'Scan this QR code with your iPhone camera and allow it in Pinshot. Locked items stay open for 10 minutes.', qrExpired: 'This QR code has expired.', qrNew: 'Show New QR Code', useCode: 'No iPhone? Open with recovery code', askCode: 'Enter the 26-character recovery code from your iPhone.', code: 'Recovery code', wrongCode: 'Incorrect recovery code.', qrFail: 'Couldn’t create the QR code. Use your recovery code instead.', backToQR: 'Back to QR Code', qrAria: 'QR code to open locked items', askPassword: 'This item is locked. Enter the PC lock password (backup password) you set on your iPhone.', password: 'Password', open: 'Open', wrongPassword: 'Incorrect password.', created: 'Created', updated: 'Edited', lockedNote: 'This item is locked. Turn on "Open Locked Items on PC Too" in Pinshot on your iPhone (Settings > Backup > Google Drive) to open it here.', thumbNote: 'Only a small preview is uploaded for PC.', noMatch: 'No matching items.', all: 'All', failed: 'Couldn\'t load: {e}', limits: 'Changes made on PC are saved to Drive right away and applied when you open Pinshot on your iPhone. Pinning (floating on screen), editing or deleting locked items, adding images, and changing text style (size, color) must be done in the iPhone app.', saving: 'Saving…', deleting: 'Deleting…', saved: 'Saved · applied when you open the app on your iPhone', deleted: 'Deleted · applied when you open the app on your iPhone', fetching: 'Refreshing…', fetched: 'Refreshed with the latest changes', nothingNew: 'Nothing new', logoutConfirm: 'Sign out? The list remembered in this tab will also be cleared.', publicPC: 'On a shared PC, be sure to log out when you\'re done. Even after closing the tab, the list may reappear if the browser restores tabs.', bigView: 'Enlarge', actual: 'Actual Size', newGroup: 'New Group', renameGroup: 'Rename Group', deleteGroup: 'Delete Group', deleteGroupConfirm: 'Delete the group "{g}"? Its items won\'t be deleted; they\'ll become ungrouped.', groupMade: 'Group created · applied when you open the app on your iPhone', groupRenamed: 'Group renamed · applied when you open the app on your iPhone', groupDeleted: 'Group deleted · applied when you open the app on your iPhone', groupExists: 'A group named "{g}" already exists.', draw: 'Draw', eraser: 'Eraser', undo: 'Undo', clearAll: 'Clear All', lineWidth: 'Width', drawNote: 'Your drawing is merged into the image when you open Pinshot on your iPhone. After that, lines can\'t be edited one by one.', drawSaved: 'Drawing saved · applied when you open the app on your iPhone', drawPending: 'Drawing · waiting for iPhone', favorites: 'Favorites', favToggle: 'Favorite', adjust: 'Adjust', brightness: 'Brightness', contrast: 'Contrast', saturation: 'Saturation', resetAdjust: 'Reset', autoAdjust: 'Auto Adjust', adjustNote: 'Adjustments are applied to the original image when you open Pinshot on your iPhone. The result may differ slightly from this preview.', adjustSaved: 'Adjustment saved · applied when you open the app on your iPhone', adjustPending: 'Adjustment · waiting for iPhone', group: 'Group', noGroup: 'No Group', foldAll: 'Collapse All', unfoldAll: 'Expand All', viewList: 'List View', viewCard: 'Card View', discard: 'You have unsaved changes. Discard and close?', newNote: '+ New Note', newNoteTitle: 'New Note', newMemo: '+ New Memo', edit: 'Edit', del: 'Delete', save: 'Save', cancel: 'Cancel', titlePh: 'Name (first line if empty)', textPh: 'Text', checklist: 'Checklist', paneSide: 'Pin to Right Side', paneModal: 'Open as Window', tagsPh: 'Type a #tag and press Enter', pending: 'Waiting for iPhone', delConfirm: 'Delete this item? It will be deleted when you open the app on your iPhone, and you can undo it for a moment.', saveFailed: 'Couldn\'t save: {e}', newTitle: 'New Memo', editNote: 'Changes are applied when you open Pinshot on your iPhone. If the same item was edited later on your iPhone, the iPhone version is kept.'
     },
     ja: {
       title: 'Pinshot マイリスト', navSend: '送受信', navList: 'マイリスト',
@@ -315,7 +317,7 @@
       count: '{n}件', synced: 'iPhone からのアップロード: {t}', staleSync: 'iPhone への反映待ちの変更がありますが、アプリが1日以上アップロードしていません。iPhone の Pinshot で Google との接続が切れたか、同期がオフになっている可能性があります。アプリの 設定 > バックアップ を確認してください。', locked: 'ロックされた項目', loading: '読み込み中…',
       noApp: 'まだアプリがない場合', appStore: 'App Store からダウンロード',
       noSync: 'ドライブに同期一覧がありません。iPhone の Pinshot で 設定 > バックアップ > Google ドライブ の「PCと同期」をオンにしてください。オンでも表示されない場合は、アプリと同じ Google アカウントか確認してください。',
-      sinkOn: 'チェックした項目は下へ移動します。iPhone アプリの設定でオフにできます。', sinkOff: 'チェックしても順番は変わりません。iPhone アプリの設定の「チェックした項目を下へ移動」がオフになっています。', drawHidden: 'このメモのペンシルの線はPCには表示されません。iPhone・iPadのアプリで見てください。', empty: '項目がありません。', close: '閉じる', askPassword: 'ロックされた項目です。iPhone で設定した PC ロック用パスワード（バックアップのパスワード）を入力してください。', password: 'パスワード', open: '開く', wrongPassword: 'パスワードが違います。', created: '作成', updated: '編集', lockedNote: 'ロックされた項目です。iPhone の Pinshot で 設定 > バックアップ > Google ドライブ の「ロックした項目もPCで開く」をオンにすると、ここでパスワードで開けます。', thumbNote: 'PC には小さなプレビューのみアップロードされます。', noMatch: '一致する項目がありません。', all: 'すべて', failed: '読み込めませんでした: {e}', limits: 'PC で変更した内容はすぐにドライブに保存され、iPhone で Pinshot を開いたときに反映されます。固定（画面に浮かべる）、ロックした項目の編集・削除、画像の追加、文字の見た目（サイズ・色）の変更は iPhone のアプリで行ってください。', saving: '保存中…', deleting: '削除中…', saved: '保存しました · iPhone でアプリを開くと反映されます', deleted: '削除しました · iPhone でアプリを開くと反映されます', fetching: '更新中…', fetched: '最新の内容に更新しました', nothingNew: '新しい変更はありません', logoutConfirm: 'ログアウトしますか？ このタブに保存した一覧も消去されます。', publicPC: '共用 PC では使い終わったら必ずログアウトしてください。タブを閉じても、ブラウザがタブを復元すると一覧が再び表示されることがあります。', bigView: '拡大表示', actual: '原寸', newGroup: '新規グループ', renameGroup: 'グループ名を変更', deleteGroup: 'グループを削除', deleteGroupConfirm: '「{g}」グループを削除しますか？ 中の項目は削除されず、グループなしになります。', groupMade: 'グループを作成しました · iPhone でアプリを開くと反映されます', groupRenamed: 'グループ名を変更しました · iPhone でアプリを開くと反映されます', groupDeleted: 'グループを削除しました · iPhone でアプリを開くと反映されます', groupExists: '「{g}」グループはすでにあります。', draw: '描く', eraser: '消しゴム', undo: '取り消す', clearAll: 'すべて消去', lineWidth: '太さ', drawNote: '描いた線は iPhone で Pinshot を開いたときに画像に合成されます。合成後は線を1本ずつ編集できません。', drawSaved: '描画を保存しました · iPhone でアプリを開くと反映されます', drawPending: '描いた線 · iPhone への反映待ち', favorites: 'お気に入り', favToggle: 'お気に入り', adjust: '補正', brightness: '明るさ', contrast: 'コントラスト', saturation: '彩度', resetAdjust: '元に戻す', autoAdjust: '自動補正', adjustNote: '補正は iPhone で Pinshot を開いたときに元の画像に適用されます。このプレビューと少し異なる場合があります。', adjustSaved: '補正を保存しました · iPhone でアプリを開くと反映されます', adjustPending: '補正 · iPhone への反映待ち', group: 'グループ', noGroup: 'グループなし', foldAll: 'すべて折りたたむ', unfoldAll: 'すべて展開', viewList: 'リスト表示', viewCard: 'カード表示', discard: '保存していない変更があります。破棄して閉じますか？', newNote: '+ 新規ノート', newNoteTitle: '新規ノート', newMemo: '+ 新規メモ', edit: '編集', del: '削除', save: '保存', cancel: 'キャンセル', titlePh: '名前（空なら1行目）', textPh: '内容', checklist: 'チェックリスト', paneSide: '右側に固定', paneModal: 'ウインドウで開く', tagsPh: '#タグを入力して Enter', pending: 'iPhone への反映待ち', delConfirm: 'この項目を削除しますか？ iPhone でアプリを開いたときに削除され、しばらくの間は取り消せます。', saveFailed: '保存できませんでした: {e}', newTitle: '新規メモ', editNote: 'iPhone で Pinshot を開くと反映されます。同じ項目を iPhone で後から編集した場合は iPhone 側が残ります。'
+      sinkOn: 'チェックした項目は下へ移動します。iPhone アプリの設定でオフにできます。', sinkOff: 'チェックしても順番は変わりません。iPhone アプリの設定の「チェックした項目を下へ移動」がオフになっています。', drawHidden: 'このメモのペンシルの線はPCには表示されません。iPhone・iPadのアプリで見てください。', empty: '項目がありません。', close: '閉じる', qrAsk: 'iPhone のカメラでこの QR コードを読み取り、Pinshot で許可してください。10分間開きます。', qrExpired: 'QR コードの有効期限が切れました。', qrNew: '新しい QR コードを表示', useCode: 'iPhone がない場合：復旧コードで開く', askCode: 'iPhone で受け取った26文字の復旧コードを入力してください。', code: '復旧コード', wrongCode: '復旧コードが違います。', qrFail: 'QR コードを作成できませんでした。復旧コードで開いてください。', backToQR: 'QR コードに戻る', qrAria: 'ロックした項目を開く QR コード', askPassword: 'ロックされた項目です。iPhone で設定した PC ロック用パスワード（バックアップのパスワード）を入力してください。', password: 'パスワード', open: '開く', wrongPassword: 'パスワードが違います。', created: '作成', updated: '編集', lockedNote: 'ロックされた項目です。iPhone の Pinshot で 設定 > バックアップ > Google ドライブ の「ロックした項目もPCで開く」をオンにすると、ここで開けます。', thumbNote: 'PC には小さなプレビューのみアップロードされます。', noMatch: '一致する項目がありません。', all: 'すべて', failed: '読み込めませんでした: {e}', limits: 'PC で変更した内容はすぐにドライブに保存され、iPhone で Pinshot を開いたときに反映されます。固定（画面に浮かべる）、ロックした項目の編集・削除、画像の追加、文字の見た目（サイズ・色）の変更は iPhone のアプリで行ってください。', saving: '保存中…', deleting: '削除中…', saved: '保存しました · iPhone でアプリを開くと反映されます', deleted: '削除しました · iPhone でアプリを開くと反映されます', fetching: '更新中…', fetched: '最新の内容に更新しました', nothingNew: '新しい変更はありません', logoutConfirm: 'ログアウトしますか？ このタブに保存した一覧も消去されます。', publicPC: '共用 PC では使い終わったら必ずログアウトしてください。タブを閉じても、ブラウザがタブを復元すると一覧が再び表示されることがあります。', bigView: '拡大表示', actual: '原寸', newGroup: '新規グループ', renameGroup: 'グループ名を変更', deleteGroup: 'グループを削除', deleteGroupConfirm: '「{g}」グループを削除しますか？ 中の項目は削除されず、グループなしになります。', groupMade: 'グループを作成しました · iPhone でアプリを開くと反映されます', groupRenamed: 'グループ名を変更しました · iPhone でアプリを開くと反映されます', groupDeleted: 'グループを削除しました · iPhone でアプリを開くと反映されます', groupExists: '「{g}」グループはすでにあります。', draw: '描く', eraser: '消しゴム', undo: '取り消す', clearAll: 'すべて消去', lineWidth: '太さ', drawNote: '描いた線は iPhone で Pinshot を開いたときに画像に合成されます。合成後は線を1本ずつ編集できません。', drawSaved: '描画を保存しました · iPhone でアプリを開くと反映されます', drawPending: '描いた線 · iPhone への反映待ち', favorites: 'お気に入り', favToggle: 'お気に入り', adjust: '補正', brightness: '明るさ', contrast: 'コントラスト', saturation: '彩度', resetAdjust: '元に戻す', autoAdjust: '自動補正', adjustNote: '補正は iPhone で Pinshot を開いたときに元の画像に適用されます。このプレビューと少し異なる場合があります。', adjustSaved: '補正を保存しました · iPhone でアプリを開くと反映されます', adjustPending: '補正 · iPhone への反映待ち', group: 'グループ', noGroup: 'グループなし', foldAll: 'すべて折りたたむ', unfoldAll: 'すべて展開', viewList: 'リスト表示', viewCard: 'カード表示', discard: '保存していない変更があります。破棄して閉じますか？', newNote: '+ 新規ノート', newNoteTitle: '新規ノート', newMemo: '+ 新規メモ', edit: '編集', del: '削除', save: '保存', cancel: 'キャンセル', titlePh: '名前（空なら1行目）', textPh: '内容', checklist: 'チェックリスト', paneSide: '右側に固定', paneModal: 'ウインドウで開く', tagsPh: '#タグを入力して Enter', pending: 'iPhone への反映待ち', delConfirm: 'この項目を削除しますか？ iPhone でアプリを開いたときに削除され、しばらくの間は取り消せます。', saveFailed: '保存できませんでした: {e}', newTitle: '新規メモ', editNote: 'iPhone で Pinshot を開くと反映されます。同じ項目を iPhone で後から編集した場合は iPhone 側が残ります。'
     },
     zh: {
       title: 'Pinshot 我的列表', navSend: '互传', navList: '我的列表',
@@ -325,7 +327,7 @@
       count: '{n} 项', synced: '从 iPhone 上传于：{t}', staleSync: '有等待同步到 iPhone 的更改，但应用已超过一天没有上传。iPhone 上的 Pinshot 可能已与 Google 断开连接，或同步已关闭。请在应用的 设置 > 备份 中检查。', locked: '已锁定的项目', loading: '正在加载…',
       noApp: '还没有安装 App？', appStore: '在 App Store 下载',
       noSync: '云端硬盘中没有同步列表。请在 iPhone 的 Pinshot 中打开 设置 > 备份 > Google 云端硬盘 里的“与电脑同步”。如果已打开仍看不到，请确认登录的是与 App 相同的 Google 账号。',
-      sinkOn: '已勾选的项目会移到底部。可在 iPhone 应用的设置中关闭。', sinkOff: '勾选后顺序保持不变。iPhone 应用设置中的“将已勾选的项目移到底部”已关闭。', drawHidden: '此备忘录中的笔画线条不会显示在电脑上。请在 iPhone 或 iPad 应用中查看。', empty: '没有项目。', close: '关闭', askPassword: '此项目已锁定。请输入在 iPhone 上设置的电脑锁定密码（备份密码）。', password: '密码', open: '打开', wrongPassword: '密码不正确。', created: '创建于', updated: '编辑于', lockedNote: '此项目已锁定。在 iPhone 的 Pinshot 中打开 设置 > 备份 > Google 云端硬盘 里的“在电脑上也能打开锁定项目”后，即可在这里用密码打开。', thumbNote: '电脑端只上传小预览图。', noMatch: '没有匹配的项目。', all: '全部', failed: '无法加载：{e}', limits: '在电脑上所做的更改会立即保存到云端硬盘，并在 iPhone 上打开 Pinshot 时生效。固定（悬浮在屏幕上）、编辑或删除锁定项目、添加图片以及更改文字样式（大小、颜色）请在 iPhone 应用中操作。', saving: '正在保存…', deleting: '正在删除…', saved: '已保存 · 在 iPhone 上打开应用后生效', deleted: '已删除 · 在 iPhone 上打开应用后生效', fetching: '正在刷新…', fetched: '已刷新为最新内容', nothingNew: '没有新的更改', logoutConfirm: '要退出登录吗？此标签页中记住的列表也会被清除。', publicPC: '在公用电脑上，使用完毕后请务必退出登录。即使关闭了标签页，如果浏览器恢复标签页，列表仍可能再次显示。', bigView: '放大查看', actual: '原始大小', newGroup: '新建分组', renameGroup: '重命名分组', deleteGroup: '删除分组', deleteGroupConfirm: '要删除“{g}”分组吗？其中的项目不会被删除，将变为无分组。', groupMade: '已创建分组 · 在 iPhone 上打开应用后生效', groupRenamed: '已重命名分组 · 在 iPhone 上打开应用后生效', groupDeleted: '已删除分组 · 在 iPhone 上打开应用后生效', groupExists: '已有“{g}”分组。', draw: '绘制', eraser: '橡皮擦', undo: '撤销', clearAll: '全部清除', lineWidth: '粗细', drawNote: '绘制的线条会在 iPhone 上打开 Pinshot 时合并到图片中。合并后无法逐条编辑线条。', drawSaved: '已保存绘制 · 在 iPhone 上打开应用后生效', drawPending: '绘制的线条 · 等待同步到 iPhone', favorites: '收藏', favToggle: '收藏', adjust: '调整', brightness: '亮度', contrast: '对比度', saturation: '饱和度', resetAdjust: '还原', autoAdjust: '自动调整', adjustNote: '调整会在 iPhone 上打开 Pinshot 时应用到原图。结果可能与此预览略有不同。', adjustSaved: '已保存调整 · 在 iPhone 上打开应用后生效', adjustPending: '调整 · 等待同步到 iPhone', group: '分组', noGroup: '无分组', foldAll: '全部折叠', unfoldAll: '全部展开', viewList: '列表视图', viewCard: '卡片视图', discard: '有未保存的更改。要放弃并关闭吗？', newNote: '+ 新建笔记', newNoteTitle: '新建笔记', newMemo: '+ 新建备忘录', edit: '编辑', del: '删除', save: '保存', cancel: '取消', titlePh: '名称（留空则用第一行）', textPh: '内容', checklist: '清单', paneSide: '固定在右侧', paneModal: '以窗口打开', tagsPh: '输入 #标签 后按 Enter', pending: '等待同步到 iPhone', delConfirm: '要删除此项目吗？在 iPhone 上打开应用时会删除，并可在短时间内撤销。', saveFailed: '无法保存：{e}', newTitle: '新建备忘录', editNote: '在 iPhone 上打开 Pinshot 后生效。如果在 iPhone 上更晚编辑了同一项目，将保留 iPhone 上的版本。'
+      sinkOn: '已勾选的项目会移到底部。可在 iPhone 应用的设置中关闭。', sinkOff: '勾选后顺序保持不变。iPhone 应用设置中的“将已勾选的项目移到底部”已关闭。', drawHidden: '此备忘录中的笔画线条不会显示在电脑上。请在 iPhone 或 iPad 应用中查看。', empty: '没有项目。', close: '关闭', qrAsk: '请用 iPhone 相机扫描此二维码，并在 Pinshot 中允许。将打开 10 分钟。', qrExpired: '二维码已过期。', qrNew: '显示新二维码', useCode: '没有 iPhone？用恢复代码打开', askCode: '请输入在 iPhone 上获得的 26 位恢复代码。', code: '恢复代码', wrongCode: '恢复代码不正确。', qrFail: '无法生成二维码。请使用恢复代码打开。', backToQR: '返回二维码', qrAria: '打开锁定项目的二维码', askPassword: '此项目已锁定。请输入在 iPhone 上设置的电脑锁定密码（备份密码）。', password: '密码', open: '打开', wrongPassword: '密码不正确。', created: '创建于', updated: '编辑于', lockedNote: '此项目已锁定。在 iPhone 的 Pinshot 中打开 设置 > 备份 > Google 云端硬盘 里的“在电脑上也能打开锁定项目”后，即可在这里打开。', thumbNote: '电脑端只上传小预览图。', noMatch: '没有匹配的项目。', all: '全部', failed: '无法加载：{e}', limits: '在电脑上所做的更改会立即保存到云端硬盘，并在 iPhone 上打开 Pinshot 时生效。固定（悬浮在屏幕上）、编辑或删除锁定项目、添加图片以及更改文字样式（大小、颜色）请在 iPhone 应用中操作。', saving: '正在保存…', deleting: '正在删除…', saved: '已保存 · 在 iPhone 上打开应用后生效', deleted: '已删除 · 在 iPhone 上打开应用后生效', fetching: '正在刷新…', fetched: '已刷新为最新内容', nothingNew: '没有新的更改', logoutConfirm: '要退出登录吗？此标签页中记住的列表也会被清除。', publicPC: '在公用电脑上，使用完毕后请务必退出登录。即使关闭了标签页，如果浏览器恢复标签页，列表仍可能再次显示。', bigView: '放大查看', actual: '原始大小', newGroup: '新建分组', renameGroup: '重命名分组', deleteGroup: '删除分组', deleteGroupConfirm: '要删除“{g}”分组吗？其中的项目不会被删除，将变为无分组。', groupMade: '已创建分组 · 在 iPhone 上打开应用后生效', groupRenamed: '已重命名分组 · 在 iPhone 上打开应用后生效', groupDeleted: '已删除分组 · 在 iPhone 上打开应用后生效', groupExists: '已有“{g}”分组。', draw: '绘制', eraser: '橡皮擦', undo: '撤销', clearAll: '全部清除', lineWidth: '粗细', drawNote: '绘制的线条会在 iPhone 上打开 Pinshot 时合并到图片中。合并后无法逐条编辑线条。', drawSaved: '已保存绘制 · 在 iPhone 上打开应用后生效', drawPending: '绘制的线条 · 等待同步到 iPhone', favorites: '收藏', favToggle: '收藏', adjust: '调整', brightness: '亮度', contrast: '对比度', saturation: '饱和度', resetAdjust: '还原', autoAdjust: '自动调整', adjustNote: '调整会在 iPhone 上打开 Pinshot 时应用到原图。结果可能与此预览略有不同。', adjustSaved: '已保存调整 · 在 iPhone 上打开应用后生效', adjustPending: '调整 · 等待同步到 iPhone', group: '分组', noGroup: '无分组', foldAll: '全部折叠', unfoldAll: '全部展开', viewList: '列表视图', viewCard: '卡片视图', discard: '有未保存的更改。要放弃并关闭吗？', newNote: '+ 新建笔记', newNoteTitle: '新建笔记', newMemo: '+ 新建备忘录', edit: '编辑', del: '删除', save: '保存', cancel: '取消', titlePh: '名称（留空则用第一行）', textPh: '内容', checklist: '清单', paneSide: '固定在右侧', paneModal: '以窗口打开', tagsPh: '输入 #标签 后按 Enter', pending: '等待同步到 iPhone', delConfirm: '要删除此项目吗？在 iPhone 上打开应用时会删除，并可在短时间内撤销。', saveFailed: '无法保存：{e}', newTitle: '新建备忘录', editNote: '在 iPhone 上打开 Pinshot 后生效。如果在 iPhone 上更晚编辑了同一项目，将保留 iPhone 上的版本。'
     }
   };
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-Hans' };
@@ -956,7 +958,7 @@
     return el;
   }
 
-  // 잠긴 항목: 아이폰에서 정한 PC 잠금 암호(백업 암호)로 브라우저 안에서 푼다. 키는 이 창의 메모리에만 둔다.
+  // 잠긴 항목: 아이폰에서 QR 로 허용하거나(lock.mode = 'qr'), 아이폰에서 정한 PC 잠금 암호(백업 암호 · 예전 방식)로 브라우저 안에서 푼다. 키는 이 창의 메모리에만 둔다.
   var lockKey = null, lockTimer = null, shown = null;
   // 암호를 맞힌 동안만 잠긴 항목의 글 · 태그도 검색에 넣는다 (다시 잠그면 지움)
   var secretText = {};
@@ -988,14 +990,77 @@
         return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(lock.salt), iterations: lock.rounds, hash: 'SHA-256' },
           base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
       })
-      .then(function (key) {
-        var before = lockKey; lockKey = key;
-        return openBytes(b64(lock.check)).then(function (plain) {
-          if (new TextDecoder().decode(plain) !== 'pinshot') throw new Error('bad');
-          clearTimeout(lockTimer); lockTimer = setTimeout(relock, RELOCK_MS);
-          loadSecretText(); render();   // 목록 자물쇠를 열린 모양으로
-        }).catch(function () { lockKey = before; throw new Error('bad'); });
+      .then(function (key) { return acceptKey(key, lock); });
+  }
+  // 열쇠가 맞으면 10분 동안 연다
+  function acceptKey(key, lock) {
+    var before = lockKey; lockKey = key;
+    return openBytes(b64(lock.check)).then(function (plain) {
+      if (new TextDecoder().decode(plain) !== 'pinshot') throw new Error('bad');
+      clearTimeout(lockTimer); lockTimer = setTimeout(relock, RELOCK_MS);
+      loadSecretText(); render();   // 목록 자물쇠를 열린 모양으로
+    }).catch(function () { lockKey = before; throw new Error('bad'); });
+  }
+
+  // QR 승인: 일회용 열쇠 쌍을 만들어 공개 열쇠만 QR 에 담고, 아이폰이 그 열쇠로 감싸 보낸 잠금 열쇠를 받는다.
+  // 앱의 UnlockRequest(QRScanner.swift)와 똑같아야 한다. 설계: docs/claude/qr-unlock-design.md
+  var FB = 'https://spartan-studio-323306-222b7-default-rtdb.asia-southeast1.firebasedatabase.app/';
+  var QR_MS = 2 * 60 * 1000, QR_TURNS = 5;   // 2분마다 새 QR, 5번이면 멈춘다 (중계 연결을 계속 열어 두지 않게)
+  var qrRun = null;
+  function hex(bytes) { return Array.prototype.map.call(bytes, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  function b64url(bytes) { return btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function loadQRCode() {
+    if (window.QRCode) return Promise.resolve();
+    return new Promise(function (ok, bad) {
+      // 이 페이지는 드라이브 권한과 잠금 열쇠를 다루므로, 내용이 바뀐 파일은 실행하지 않는다 (integrity)
+      var el = document.createElement('script');
+      el.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+      el.integrity = 'sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==';
+      el.crossOrigin = 'anonymous'; el.onload = ok; el.onerror = function () { el.remove(); bad(new Error('qr')); };
+      document.head.appendChild(el);
+    });
+  }
+  // 아이폰이 보낸 것 = 아이폰 일회용 공개 열쇠 65 + AES-GCM(iv 12 + 암호문 + tag 16)
+  function openWrapped(bytes, pair, pub) {
+    var phone = bytes.slice(0, 65), salt = new Uint8Array(130); salt.set(pub); salt.set(phone, 65);
+    return crypto.subtle.importKey('raw', phone, { name: 'ECDH', namedCurve: 'P-256' }, false, [])
+      .then(function (k) { return crypto.subtle.deriveBits({ name: 'ECDH', public: k }, pair.privateKey, 256); })
+      .then(function (bits) { return crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']); })
+      .then(function (k) {
+        return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: salt, info: new TextEncoder().encode('pinshot-unlock-v1') },
+          k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      })
+      .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(65, 77) }, k, bytes.slice(77)); })
+      .then(function (raw) { return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); });
+  }
+  // 새 일회용 방 하나: QR 에 담을 주소를 돌려주고, 아이폰이 답하면 onKey
+  function openRoom(lock, onKey) {
+    var pair, pub;
+    return crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits'])
+      .then(function (p) { pair = p; return crypto.subtle.exportKey('raw', p.publicKey); })
+      .then(function (raw) { pub = new Uint8Array(raw); return crypto.subtle.digest('SHA-256', pub); })
+      .then(function (sum) {
+        var base = FB + 'ps/pu_' + hex(new Uint8Array(sum).slice(0, 12));
+        var stream = new EventSource(base + '/m.json'), closed = false;
+        stream.addEventListener('put', function (e) {
+          var d; try { d = JSON.parse(e.data); } catch (err) { return; }
+          if (!d || !d.data) return;
+          (d.path === '/' ? Object.keys(d.data).map(function (k) { return d.data[k]; }) : [d.data]).forEach(function (msg) {
+            if (!msg || typeof msg.m !== 'string') return;
+            // 풀리지 않거나 열쇠가 맞지 않는 것은 무시하고 계속 기다린다
+            Promise.resolve().then(function () { return openWrapped(b64(msg.m), pair, pub); })
+              .then(function (key) { if (!closed) return acceptKey(key, lock).then(onKey); }).catch(function () {});
+          });
+        });
+        return {
+          url: 'pinshot://unlock?k=' + b64url(pub) + '&s=' + b64url(b64(lock.salt)) + '&e=' + Math.floor((Date.now() + QR_MS) / 1000),
+          close: function () { if (closed) return; closed = true; stream.close(); fetch(base + '.json', { method: 'DELETE', keepalive: true }).catch(function () {}); }
+        };
       });
+  }
+  function stopQR() {
+    if (!qrRun) return;
+    clearTimeout(qrRun.timer); qrRun.rooms.forEach(function (x) { x.close(); }); qrRun = null;
   }
 
   function showImages(it, body, secret) {
@@ -1227,6 +1292,7 @@
     openDetail(fresh); $('dbody').scrollTop = top;
   }
   function openDetail(it) {
+    stopQR();
     shown = it;
     detailTitle(it);
     var body = $('dbody'); leaveBig(); $('dbig').hidden = true; body.innerHTML = ''; $('dfoot').innerHTML = '';
@@ -1234,7 +1300,7 @@
       if (!it.enc || !data.lock) {
         var p = document.createElement('p'); lockLine(p, t('lockedNote')); body.appendChild(p);
       } else if (!lockKey) {
-        askPassword(it, body);
+        if (data.lock.mode === 'qr') askQR(it, body); else askPassword(it, body);
       } else {
         openBytes(b64(it.enc)).then(function (plain) {
           var secret = JSON.parse(new TextDecoder().decode(plain));
@@ -1544,11 +1610,41 @@
   }
   $('add').addEventListener('click', function () { if (syncID && canLeave()) editForm(null); });
 
-  function askPassword(it, body) {
+  // 아이폰으로 찍어 허용하는 QR. 2분마다 바꾸고, 바로 앞 것은 다음에 바뀔 때까지 더 듣는다 (Face ID 하는 사이 넘어가는 것).
+  function askQR(it, body) {
+    var box = document.createElement('div'); box.className = 'unlock';
+    var p = document.createElement('p'); lockLine(p, t('qrAsk'));
+    var pic = document.createElement('div'); pic.className = 'uqr'; pic.setAttribute('role', 'img'); pic.setAttribute('aria-label', t('qrAria'));
+    var err = document.createElement('div'); err.className = 'err';
+    var again = document.createElement('button'); again.type = 'button'; again.textContent = t('qrNew'); again.hidden = true;
+    var code = document.createElement('button'); code.type = 'button'; code.className = 'ghost'; code.textContent = t('useCode');
+    again.onclick = function () { openDetail(it); };
+    code.onclick = function () { stopQR(); body.innerHTML = ''; askPassword(it, body, true); };
+    [p, pic, err, again, code].forEach(function (el) { box.appendChild(el); });
+    body.appendChild(box);
+    var run = qrRun = { timer: null, rooms: [] }, turns = 0;
+    function turn() {
+      while (run.rooms.length > 1) run.rooms.shift().close();
+      if (turns++ >= QR_TURNS) { stopQR(); pic.classList.add('off'); err.textContent = t('qrExpired'); again.hidden = false; return; }
+      openRoom(data.lock, function () { if (qrRun === run) openDetail(it); }).then(function (room) {
+        if (qrRun !== run) { room.close(); return; }
+        run.rooms.push(room);
+        pic.innerHTML = '';
+        new QRCode(pic, { text: room.url, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+        pic.removeAttribute('title');   // 라이브러리가 주소를 풍선말로 붙인다
+        run.timer = setTimeout(turn, QR_MS);
+      }).catch(fail);
+    }
+    function fail() { if (qrRun !== run) return; stopQR(); pic.hidden = true; err.textContent = t('qrFail'); }
+    loadQRCode().then(function () { if (qrRun === run) turn(); }).catch(fail);
+  }
+  // byCode: QR 승인 방식의 복구 코드로 열기 (아이폰이 없을 때)
+  function askPassword(it, body, byCode) {
     var form = document.createElement('form'); form.className = 'unlock';
-    var p = document.createElement('p'); lockLine(p, t('askPassword'));
+    var p = document.createElement('p'); lockLine(p, t(byCode ? 'askCode' : 'askPassword'));
     var input = document.createElement('input'); input.type = 'password'; input.autocomplete = 'current-password';
-    input.placeholder = t('password');
+    input.placeholder = t(byCode ? 'code' : 'password');
+    if (byCode) input.autocomplete = 'off';
     var go = document.createElement('button'); go.type = 'submit'; go.textContent = t('open');
     var err = document.createElement('div'); err.className = 'err';
     form.appendChild(p); form.appendChild(input); form.appendChild(go); form.appendChild(err);
@@ -1556,9 +1652,14 @@
       e.preventDefault();
       if (!input.value) return;
       go.disabled = true; err.textContent = '';
-      unlock(input.value).then(function () { openDetail(it); })
-        .catch(function () { go.disabled = false; err.textContent = t('wrongPassword'); input.select(); });
+      // 복구 코드: 띄어쓰기 · 소문자를 정리한다 (앱의 LockCode.normalize 와 같게)
+      unlock(byCode ? input.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '') : input.value).then(function () { openDetail(it); })
+        .catch(function () { go.disabled = false; err.textContent = t(byCode ? 'wrongCode' : 'wrongPassword'); input.select(); });
     };
+    if (byCode) {
+      var back = document.createElement('button'); back.type = 'button'; back.className = 'ghost'; back.textContent = t('backToQR');
+      back.onclick = function () { openDetail(it); }; form.appendChild(back);
+    }
     body.appendChild(form);
     setTimeout(function () { input.focus(); }, 50);
   }
@@ -1573,6 +1674,7 @@
   });
   $('dlg').addEventListener('close', function () {
     if ($('dlg').open) return;   // 방식 바꾸기로 닫았다가 바로 다시 연 경우 (close 는 나중에 온다)
+    stopQR();
     hideTip();
     leaveBig(); if (checkFlush) checkFlush();   // 닫으면 모아 둔 체크를 바로 저장
     document.body.classList.remove('side'); markCur();
