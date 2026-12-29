@@ -1283,11 +1283,17 @@
 
   // 목록을 새로 받았을 때: 열려 있는 상세 창(오른쪽 패널)의 항목이 아이폰에서 바뀌었으면 다시 그린다. 지워졌으면 닫는다.
   // 수정 · 그리기 · 크게 보기 중이거나 방금 한 체크를 저장하는 중이면 건드리지 않는다.
+  var askedSalt = null;   // QR · 암호 칸을 띄울 때의 잠금 salt
   function refreshDetail() {
     if (!$('dlg').open || !shown || big || checkFlush || $('dbody').querySelector('#edform, .stage')) return;
     var fresh = merged().filter(function (x) { return x.id === shown.id; })[0];
     if (!fresh) { $('dlg').close(); return; }
     if (JSON.stringify(fresh) === JSON.stringify(shown)) return;
+    // QR · 암호 칸을 보이는 중이고 잠금이 그대로면 다시 그리지 않는다. 앱은 동기화할 때마다 잠긴 내용을 새로 암호화해 올려서,
+    // 다시 그리면 아이폰에서 허용하는 사이 QR 과 받는 방이 바뀌어 열리지 않았다 (넣던 암호도 지워졌다).
+    if (!lockKey && fresh.locked && fresh.enc && data.lock && askedSalt === data.lock.salt && $('dbody').querySelector('.unlock')) {
+      shown = fresh; detailTitle(fresh); return;
+    }
     var top = $('dbody').scrollTop;
     openDetail(fresh); $('dbody').scrollTop = top;
   }
@@ -1300,6 +1306,7 @@
       if (!it.enc || !data.lock) {
         var p = document.createElement('p'); lockLine(p, t('lockedNote')); body.appendChild(p);
       } else if (!lockKey) {
+        askedSalt = data.lock.salt;
         if (data.lock.mode === 'qr') askQR(it, body); else askPassword(it, body);
       } else {
         openBytes(b64(it.enc)).then(function (plain) {
@@ -1618,7 +1625,7 @@
     var err = document.createElement('div'); err.className = 'err';
     var again = document.createElement('button'); again.type = 'button'; again.textContent = t('qrNew'); again.hidden = true;
     var code = document.createElement('button'); code.type = 'button'; code.className = 'ghost'; code.textContent = t('useCode');
-    again.onclick = function () { openDetail(it); };
+    again.onclick = function () { openDetail(shown); };
     code.onclick = function () { stopQR(); body.innerHTML = ''; askPassword(it, body, true); };
     [p, pic, err, again, code].forEach(function (el) { box.appendChild(el); });
     body.appendChild(box);
@@ -1626,7 +1633,7 @@
     function turn() {
       while (run.rooms.length > 1) run.rooms.shift().close();
       if (turns++ >= QR_TURNS) { stopQR(); pic.classList.add('off'); err.textContent = t('qrExpired'); again.hidden = false; return; }
-      openRoom(data.lock, function () { if (qrRun === run) openDetail(it); }).then(function (room) {
+      openRoom(data.lock, function () { if (qrRun === run) openDetail(shown); }).then(function (room) {
         if (qrRun !== run) { room.close(); return; }
         run.rooms.push(room);
         pic.innerHTML = '';
@@ -1653,12 +1660,12 @@
       if (!input.value) return;
       go.disabled = true; err.textContent = '';
       // 복구 코드: 띄어쓰기 · 소문자를 정리한다 (앱의 LockCode.normalize 와 같게)
-      unlock(byCode ? input.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '') : input.value).then(function () { openDetail(it); })
+      unlock(byCode ? input.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '') : input.value).then(function () { openDetail(shown); })
         .catch(function () { go.disabled = false; err.textContent = t(byCode ? 'wrongCode' : 'wrongPassword'); input.select(); });
     };
     if (byCode) {
       var back = document.createElement('button'); back.type = 'button'; back.className = 'ghost'; back.textContent = t('backToQR');
-      back.onclick = function () { openDetail(it); }; form.appendChild(back);
+      back.onclick = function () { openDetail(shown); }; form.appendChild(back);
     }
     body.appendChild(form);
     setTimeout(function () { input.focus(); }, 50);
